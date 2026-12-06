@@ -478,9 +478,10 @@ rekcod app status blog --remote mini
 
 `host add --server` sets up another Mac over SSH: it installs rekcod there if it's missing,
 sets up the controller, node, edge, RustFS and the docker VM as LaunchDaemons that start at
-boot with nobody logged in (LaunchAgents if it can't sudo), and keeps the Mac awake with the
-lid shut. On main the controller serves TLS from its own CA, and new nodes wait for
-`rekcod node approve`. A deploy starts new instances, waits for the health check, switches
+boot with nobody logged in (LaunchAgents if it can't sudo), and changes its power settings
+so it stays awake. On main the controller serves TLS from its own CA, and new nodes wait for
+`rekcod node approve` unless the controller runs with `--auto-approve`, which `server setup`
+passes. A deploy starts new instances, waits for the health check, switches
 the route, then drains and stops the old ones. A failed health check leaves the old release
 serving. Apps can sleep after `idle_stop`; the next request through the edge is held while
 the VM boots, and sleeping hands the VM's memory back to macOS.

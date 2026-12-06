@@ -28,6 +28,7 @@ export interface Link {
 
 export const links: Link[] = [
   { label: 'Docs', href: '/docs/', icon: 'text', where: ['header'] },
+  { label: 'Blog', href: '/blog/', icon: 'text', where: ['header'] },
   { label: 'How it works', href: '/#how-it-works', icon: 'text', where: ['header'] },
   { label: 'Benchmarks', href: '/#benchmarks', icon: 'text', where: ['header'] },
   { label: 'Changelog', href: `${repository}/blob/main/CHANGELOG.md`, icon: 'text', where: ['header'] },
@@ -47,6 +48,7 @@ export const footerColumns: FooterColumn[] = [
   { title: 'rekcod', links: [
     { label: 'Home', href: '/' },
     { label: 'Docs', href: '/docs/' },
+    { label: 'Blog', href: '/blog/' },
     { label: 'Benchmarks', href: '/#benchmarks' },
     { label: 'Changelog', href: `${repository}/blob/main/CHANGELOG.md` },
     { label: 'Releases', href: `${repository}/releases` },
@@ -331,6 +333,7 @@ export function buildLanding(readme: Readme, changelog: string) {
       { label: 'Deploy an app to a Mac', href: '/docs/#deploy-an-app' },
       { label: 'Use the menu bar or web dashboard', href: '/docs/#manage-it-from-the-terminal-menu-bar-or-dashboard' },
       { label: 'Review platform and networking limits', href: '/docs/#limitations' },
+      { label: 'Read how rekcod runs Docker on a Mac', href: '/blog/how-rekcod-runs-docker-on-a-mac/' },
     ],
     agents: {
       sandbox: readme.terminal('rekcod sandbox diff "$id"'),

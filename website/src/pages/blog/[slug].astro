@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts, renderPost, type Post } from '../../lib/blog';
+import { repository } from '../../lib/content';
+
+export function getStaticPaths() {
+  return posts().map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { html, headings } = await renderPost(post);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={`${post.title}, rekcod blog`} description={post.description} path={`/blog/${post.slug}/`}>
+  <main id="main" class="docs shell">
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <ul>{toc.map((h) => <li class="h2"><a href={`#${h.id}`}>{h.text}</a></li>)}</ul>
+    </nav>
+    <div class="doc">
+      <details class="toc-mobile">
+        <summary>Contents</summary>
+        <nav class="toc" aria-label="Contents">
+          <ul>{toc.map((h) => <li class="h2"><a href={`#${h.id}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      </details>
+      <header class="post-head">
+        <p class="post-meta"><a href="/blog/">Blog</a>, <time datetime={post.date}>{post.dateText}</time></p>
+        <h1>{post.title}</h1>
+      </header>
+      <article class="prose post" set:html={html} />
+      <p class="doc-meta">
+        <a href={`${repository}/blob/main/${post.file}`}>This page is {post.file}</a>
+        <a href={`${repository}/edit/main/${post.file}`}>Edit it on GitHub</a>
+      </p>
+    </div>
+  </main>
+</Base>

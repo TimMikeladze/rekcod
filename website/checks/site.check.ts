@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { links, load, themeKey, url } from '../src/lib/landing';
+import { posts } from '../src/lib/blog';
 
 // Checks the built site in dist/. Run after `bun run build`: `bun run check:site`. Named
 // .check.ts so a bare `bun test`, which runs before the build in CI, doesn't pick it up.
@@ -9,7 +10,13 @@ import { links, load, themeKey, url } from '../src/lib/landing';
 const dist = path.resolve(import.meta.dir, '../dist');
 const read = (p: string) => readFileSync(path.join(dist, p), 'utf8');
 const { landing } = load();
-const pages = { landing: read('index.html'), docs: read('docs/index.html') };
+const blogPosts = posts();
+const pages: Record<string, string> = {
+  landing: read('index.html'),
+  docs: read('docs/index.html'),
+  blog: read('blog/index.html'),
+  ...Object.fromEntries(blogPosts.map((p) => [p.slug, read(`blog/${p.slug}/index.html`)])),
+};
 
 describe('built pages', () => {
   test('are self-contained: one inline stylesheet, no remote assets, only the allowed scripts', () => {
@@ -184,5 +191,20 @@ describe('built pages', () => {
     expect(copied?.replace(/&#10;/g, '\n')).toBe(landing.start.example.block.value.replace(/&/g, '&amp;'));
     const agents = html.slice(agentPanel, html.indexOf(`id="${landing.why.id}"`));
     for (const [, href] of agents.matchAll(/href="([^"]+)"/g)) expect(existsSync(path.join(dist, href))).toBe(true);
+  });
+
+  test('the blog index lists every post, and each post has its canonical URL and inline figures', () => {
+    const header = pages.landing.slice(pages.landing.indexOf('<header'), pages.landing.indexOf('</header>'));
+    expect(header).toContain('href="/blog/"');
+    for (const p of blogPosts) {
+      expect(pages.blog).toContain(`href="/blog/${p.slug}/"`);
+      const html = pages[p.slug];
+      expect(html).toContain(`<link rel="canonical" href="${url(`/blog/${p.slug}/`)}">`);
+      expect((html.match(/<h1/g) ?? []).length).toBe(1);
+      expect(html).toContain('class="post-fig"');
+      expect(html).not.toMatch(/<img[^>]+src="http/);
+      // The scoped figure rules ship in the inlined stylesheet.
+      expect(html).toContain('.post-fig .d-box{');
+    }
   });
 });

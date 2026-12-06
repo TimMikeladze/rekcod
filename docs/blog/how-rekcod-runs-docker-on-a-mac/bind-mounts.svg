@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="372" viewBox="0 0 896 372" role="img" aria-label="Three paths. Stock virtio-fs sends every lookup from the guest's FUSE to Apple's file server on the Mac, 25 to 60 microseconds per miss. rekcod answers lookups from the guest's cache in 0.7 microseconds and only crosses on first touch or after a change. When a file changes on the Mac, FSEvents tells rekcodd, which sends the path over vsock to the guest kernel, which drops the entry and raises inotify, in about 14 milliseconds.">
+<style>
+svg{--d-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--d-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--d-bg:#ffffff;--d-panel:#eef1f5;--d-surface:#ffffff;--d-fg:#1f2328;--d-muted:#59636e;--d-faint:#8c959f;--d-line:#6e7781;--d-rule:#d8dee4;--d-accent:#0969da;--d-accent-soft:#ddf4ff;--d-warm:#bc4c00;--d-s-rekcod:#0969da;--d-s-orb:#e16f24;--d-s-native:#a5adb6;}
+@media (prefers-color-scheme: dark){svg{--d-bg:#0d1117;--d-panel:#161b22;--d-surface:#0d1117;--d-fg:#e6edf3;--d-muted:#9198a1;--d-faint:#6e7681;--d-line:#8b949e;--d-rule:#30363d;--d-accent:#4493f8;--d-accent-soft:#122d4f;--d-warm:#f0883e;--d-s-rekcod:#4493f8;--d-s-orb:#db6d28;--d-s-native:#6e7681;}}
+.d-panel { fill: var(--d-panel); stroke: none; }
+.d-box { fill: var(--d-surface); stroke: var(--d-line); stroke-width: 1; }
+.d-own { fill: var(--d-accent-soft); stroke: var(--d-accent); stroke-width: 1.5; }
+.d-fade { opacity: 0.45; }
+.d-t { font-family: var(--d-sans); font-size: 14px; font-weight: 600; fill: var(--d-fg); }
+.d-tm { font-family: var(--d-mono); font-size: 13px; font-weight: 500; fill: var(--d-fg); }
+.d-s { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); }
+.d-sm { font-family: var(--d-mono); font-size: 11.5px; fill: var(--d-muted); }
+.d-h { font-family: var(--d-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.d-l { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.d-lm { font-family: var(--d-mono); font-size: 12px; fill: var(--d-fg); }
+.d-halo { paint-order: stroke; stroke: var(--d-bg); stroke-width: 6px; stroke-linejoin: round; }
+.d-halo-p { paint-order: stroke; stroke: var(--d-panel); stroke-width: 6px; stroke-linejoin: round; }
+.d-arrow { stroke: var(--d-line); stroke-width: 1.5; fill: none; }
+.d-arrow-hot { stroke: var(--d-warm); stroke-width: 2.5; fill: none; }
+.d-arrow-own { stroke: var(--d-accent); stroke-width: 2; fill: none; }
+.d-arrow-faint { stroke: var(--d-faint); stroke-width: 1.25; fill: none; stroke-dasharray: 4 4; }
+.d-bound { stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 5 5; }
+.d-x { stroke: var(--d-warm); stroke-width: 2; stroke-linecap: round; }
+.d-mk { fill: var(--d-line); }
+.d-mk-hot { fill: var(--d-warm); }
+.d-mk-own { fill: var(--d-accent); }
+.d-mk-faint { fill: var(--d-faint); }
+.d-cell-on { fill: var(--d-accent); }
+.d-cell-off { fill: var(--d-surface); stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 3 2; }
+.d-base { fill: var(--d-panel); stroke: var(--d-line); stroke-width: 1; }
+.c-grid { stroke: var(--d-rule); stroke-width: 1; }
+.c-axis { stroke: var(--d-line); stroke-width: 1; }
+.c-tick { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); font-variant-numeric: tabular-nums; }
+.c-group { font-family: var(--d-sans); font-size: 13.5px; font-weight: 600; fill: var(--d-fg); }
+.c-val { font-family: var(--d-sans); font-size: 12px; fill: var(--d-fg); font-variant-numeric: tabular-nums; }
+.c-key { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.c-sep { font-family: var(--d-sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.c-rekcod { fill: var(--d-s-rekcod); }
+.c-orb { fill: var(--d-s-orb); }
+.c-native { fill: var(--d-s-native); }
+</style>
+  <defs>
+    <marker id="d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="d3-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-hot"/></marker>
+    <marker id="d3-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-own"/></marker>
+    <marker id="d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-faint"/></marker>
+  </defs>
+  <text class="d-h" x="16" y="18">Linux VM</text>
+  <text class="d-h" x="878" y="18" text-anchor="end">macOS</text>
+  <line class="d-bound" x1="447" y1="28" x2="447" y2="364"/>
+  <text class="d-s d-halo" x="447" y="18" text-anchor="middle">VM boundary</text>
+
+  <!-- Row 1: stock -->
+  <text class="d-t" x="16" y="52">Stock virtio-fs: every miss crosses</text>
+  <rect class="d-box" x="16" y="64" width="150" height="54" rx="6"/>
+  <text class="d-tm" x="91" y="87" text-anchor="middle">stat("a.ts")</text>
+  <text class="d-s" x="91" y="105" text-anchor="middle">in a container</text>
+  <rect class="d-box" x="194" y="64" width="150" height="54" rx="6"/>
+  <text class="d-t" x="269" y="87" text-anchor="middle">guest FUSE</text>
+  <text class="d-s" x="269" y="105" text-anchor="middle">short-lived cache</text>
+  <rect class="d-box" x="550" y="64" width="150" height="54" rx="6"/>
+  <text class="d-t" x="625" y="87" text-anchor="middle">Apple's file server</text>
+  <text class="d-s" x="625" y="105" text-anchor="middle">part of VZ</text>
+  <rect class="d-box" x="728" y="64" width="150" height="54" rx="6"/>
+  <text class="d-t" x="803" y="87" text-anchor="middle">APFS</text>
+  <text class="d-s" x="803" y="105" text-anchor="middle">your project</text>
+  <line class="d-arrow" x1="166" y1="91" x2="193" y2="91" marker-end="url(#d3-a)"/>
+  <line class="d-arrow-hot" x1="344" y1="91" x2="549" y2="91" marker-end="url(#d3-h)"/>
+  <text class="d-l d-halo" x="447" y="82" text-anchor="middle">25–60 µs per miss</text>
+  <line class="d-arrow" x1="700" y1="91" x2="727" y2="91" marker-end="url(#d3-a)"/>
+
+  <!-- Row 2: rekcod read -->
+  <text class="d-t" x="16" y="166">rekcod: answered from the guest's cache</text>
+  <rect class="d-box" x="16" y="178" width="150" height="54" rx="6"/>
+  <text class="d-tm" x="91" y="201" text-anchor="middle">stat("a.ts")</text>
+  <text class="d-s" x="91" y="219" text-anchor="middle">in a container</text>
+  <rect class="d-own" x="194" y="178" width="150" height="54" rx="6"/>
+  <text class="d-t" x="269" y="201" text-anchor="middle">rekcod mount</text>
+  <text class="d-s" x="269" y="219" text-anchor="middle">kept a day, misses too</text>
+  <g class="d-fade">
+    <rect class="d-box" x="550" y="178" width="150" height="54" rx="6"/>
+    <text class="d-t" x="625" y="201" text-anchor="middle">Apple's file server</text>
+    <text class="d-s" x="625" y="219" text-anchor="middle">part of VZ</text>
+    <rect class="d-box" x="728" y="178" width="150" height="54" rx="6"/>
+    <text class="d-t" x="803" y="201" text-anchor="middle">APFS</text>
+    <text class="d-s" x="803" y="219" text-anchor="middle">your project</text>
+  </g>
+  <line class="d-arrow-own" x1="166" y1="205" x2="193" y2="205" marker-end="url(#d3-o)"/>
+  <line class="d-arrow-faint" x1="344" y1="205" x2="549" y2="205" marker-end="url(#d3-f)"/>
+  <text class="d-s d-halo" x="447" y="196" text-anchor="middle">first touch, or after a change</text>
+  <text class="d-l" x="16" y="252">hit: 0.7 µs, no round trip</text>
+
+  <!-- Row 3: invalidation -->
+  <text class="d-t" x="16" y="290">A file changes on the Mac: about 14 ms to the container</text>
+  <rect class="d-box" x="16" y="302" width="150" height="54" rx="6"/>
+  <text class="d-t" x="91" y="325" text-anchor="middle">file watcher</text>
+  <text class="d-s" x="91" y="343" text-anchor="middle">vite, nodemon, tsc -w</text>
+  <rect class="d-own" x="194" y="302" width="150" height="54" rx="6"/>
+  <text class="d-tm" x="269" y="325" text-anchor="middle">rekcod_notify</text>
+  <text class="d-s" x="269" y="343" text-anchor="middle">drop entry, IN_MODIFY</text>
+  <rect class="d-own" x="550" y="302" width="150" height="54" rx="6"/>
+  <text class="d-t" x="625" y="325" text-anchor="middle">rekcodd</text>
+  <text class="d-s" x="625" y="343" text-anchor="middle">FSEvents, stat compare</text>
+  <rect class="d-box" x="728" y="302" width="150" height="54" rx="6"/>
+  <text class="d-t" x="803" y="325" text-anchor="middle">editor saves</text>
+  <text class="d-s" x="803" y="343" text-anchor="middle">a.ts on APFS</text>
+  <line class="d-arrow" x1="728" y1="329" x2="701" y2="329" marker-end="url(#d3-a)"/>
+  <line class="d-arrow-own" x1="550" y1="329" x2="345" y2="329" marker-end="url(#d3-o)"/>
+  <text class="d-lm d-halo" x="447" y="320" text-anchor="middle">vsock 2377 via agent</text>
+  <text class="d-sm d-halo" x="447" y="347" text-anchor="middle">path size mtime ctime</text>
+  <line class="d-arrow-own" x1="194" y1="329" x2="167" y2="329" marker-end="url(#d3-o)"/>
+</svg>

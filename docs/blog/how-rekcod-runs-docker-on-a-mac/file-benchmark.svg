@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="398" viewBox="0 0 760 398" role="img" aria-label="Time for four file operations over 20.5k files, lower is faster. Warm list and stat: rekcod 34 to 47 ms, OrbStack 142 ms, native 110 ms. Warm missing-file lookups: rekcod 89 to 112 ms, OrbStack 668 ms, native 232 ms. Warm open and read: rekcod 104 to 108 ms, OrbStack 909 ms, native 510 ms. First read after boot: rekcod about 1.7 s, OrbStack 841 ms, native 447 ms.">
+<style>
+svg{--d-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--d-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--d-bg:#ffffff;--d-panel:#eef1f5;--d-surface:#ffffff;--d-fg:#1f2328;--d-muted:#59636e;--d-faint:#8c959f;--d-line:#6e7781;--d-rule:#d8dee4;--d-accent:#0969da;--d-accent-soft:#ddf4ff;--d-warm:#bc4c00;--d-s-rekcod:#0969da;--d-s-orb:#e16f24;--d-s-native:#a5adb6;}
+@media (prefers-color-scheme: dark){svg{--d-bg:#0d1117;--d-panel:#161b22;--d-surface:#0d1117;--d-fg:#e6edf3;--d-muted:#9198a1;--d-faint:#6e7681;--d-line:#8b949e;--d-rule:#30363d;--d-accent:#4493f8;--d-accent-soft:#122d4f;--d-warm:#f0883e;--d-s-rekcod:#4493f8;--d-s-orb:#db6d28;--d-s-native:#6e7681;}}
+.d-panel { fill: var(--d-panel); stroke: none; }
+.d-box { fill: var(--d-surface); stroke: var(--d-line); stroke-width: 1; }
+.d-own { fill: var(--d-accent-soft); stroke: var(--d-accent); stroke-width: 1.5; }
+.d-fade { opacity: 0.45; }
+.d-t { font-family: var(--d-sans); font-size: 14px; font-weight: 600; fill: var(--d-fg); }
+.d-tm { font-family: var(--d-mono); font-size: 13px; font-weight: 500; fill: var(--d-fg); }
+.d-s { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); }
+.d-sm { font-family: var(--d-mono); font-size: 11.5px; fill: var(--d-muted); }
+.d-h { font-family: var(--d-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.d-l { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.d-lm { font-family: var(--d-mono); font-size: 12px; fill: var(--d-fg); }
+.d-halo { paint-order: stroke; stroke: var(--d-bg); stroke-width: 6px; stroke-linejoin: round; }
+.d-halo-p { paint-order: stroke; stroke: var(--d-panel); stroke-width: 6px; stroke-linejoin: round; }
+.d-arrow { stroke: var(--d-line); stroke-width: 1.5; fill: none; }
+.d-arrow-hot { stroke: var(--d-warm); stroke-width: 2.5; fill: none; }
+.d-arrow-own { stroke: var(--d-accent); stroke-width: 2; fill: none; }
+.d-arrow-faint { stroke: var(--d-faint); stroke-width: 1.25; fill: none; stroke-dasharray: 4 4; }
+.d-bound { stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 5 5; }
+.d-x { stroke: var(--d-warm); stroke-width: 2; stroke-linecap: round; }
+.d-mk { fill: var(--d-line); }
+.d-mk-hot { fill: var(--d-warm); }
+.d-mk-own { fill: var(--d-accent); }
+.d-mk-faint { fill: var(--d-faint); }
+.d-cell-on { fill: var(--d-accent); }
+.d-cell-off { fill: var(--d-surface); stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 3 2; }
+.d-base { fill: var(--d-panel); stroke: var(--d-line); stroke-width: 1; }
+.c-grid { stroke: var(--d-rule); stroke-width: 1; }
+.c-axis { stroke: var(--d-line); stroke-width: 1; }
+.c-tick { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); font-variant-numeric: tabular-nums; }
+.c-group { font-family: var(--d-sans); font-size: 13.5px; font-weight: 600; fill: var(--d-fg); }
+.c-val { font-family: var(--d-sans); font-size: 12px; fill: var(--d-fg); font-variant-numeric: tabular-nums; }
+.c-key { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.c-sep { font-family: var(--d-sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.c-rekcod { fill: var(--d-s-rekcod); }
+.c-orb { fill: var(--d-s-orb); }
+.c-native { fill: var(--d-s-native); }
+</style>
+<rect class="c-rekcod" x="16" y="16" width="12" height="12" rx="2"/><text class="c-key" x="34" y="26.5">rekcod bind mount</text>
+<rect class="c-orb" x="179" y="16" width="12" height="12" rx="2"/><text class="c-key" x="197" y="26.5">OrbStack bind mount</text>
+<rect class="c-native" x="356" y="16" width="12" height="12" rx="2"/><text class="c-key" x="374" y="26.5">native macOS, no VM</text>
+<line class="c-axis" x1="210" y1="54" x2="210" y2="368"/><text class="c-tick" x="210" y="386" text-anchor="middle">0</text>
+<line class="c-grid" x1="343.33333333333337" y1="54" x2="343.33333333333337" y2="368"/><text class="c-tick" x="343.33333333333337" y="386" text-anchor="middle">500 ms</text>
+<line class="c-grid" x1="476.6666666666667" y1="54" x2="476.6666666666667" y2="368"/><text class="c-tick" x="476.6666666666667" y="386" text-anchor="middle">1 s</text>
+<line class="c-grid" x1="610" y1="54" x2="610" y2="368"/><text class="c-tick" x="610" y="386" text-anchor="middle">1.5 s</text>
+<text class="c-group" x="16" y="90">List and stat, warm</text>
+<rect class="c-rekcod" x="210" y="64" width="12.5" height="14" rx="2"/>
+<text class="c-val" x="228.5" y="75">34–47 ms</text>
+<rect class="c-orb" x="210" y="82" width="37.9" height="14" rx="2"/>
+<text class="c-val" x="253.9" y="93">142 ms</text>
+<rect class="c-native" x="210" y="100" width="29.3" height="14" rx="2"/>
+<text class="c-val" x="245.3" y="111">110 ms</text>
+<text class="c-group" x="16" y="166">Missing-file lookups, warm</text>
+<rect class="c-rekcod" x="210" y="140" width="29.9" height="14" rx="2"/>
+<text class="c-val" x="245.9" y="151">89–112 ms</text>
+<rect class="c-orb" x="210" y="158" width="178.1" height="14" rx="2"/>
+<text class="c-val" x="394.1" y="169">668 ms</text>
+<rect class="c-native" x="210" y="176" width="61.9" height="14" rx="2"/>
+<text class="c-val" x="277.9" y="187">232 ms</text>
+<text class="c-group" x="16" y="242">Open and read, warm</text>
+<rect class="c-rekcod" x="210" y="216" width="28.8" height="14" rx="2"/>
+<text class="c-val" x="244.8" y="227">104–108 ms</text>
+<rect class="c-orb" x="210" y="234" width="242.4" height="14" rx="2"/>
+<text class="c-val" x="458.4" y="245">909 ms</text>
+<rect class="c-native" x="210" y="252" width="136.0" height="14" rx="2"/>
+<text class="c-val" x="352.0" y="263">510 ms</text>
+<text class="c-sep" x="16" y="296">cold</text>
+<text class="c-group" x="16" y="334">First read after boot</text>
+<rect class="c-rekcod" x="210" y="308" width="453.3" height="14" rx="2"/>
+<text class="c-val" x="669.3" y="319">~1.7 s</text>
+<rect class="c-orb" x="210" y="326" width="224.3" height="14" rx="2"/>
+<text class="c-val" x="440.3" y="337">841 ms</text>
+<rect class="c-native" x="210" y="344" width="119.2" height="14" rx="2"/>
+<text class="c-val" x="335.2" y="355">447 ms</text>
+</svg>

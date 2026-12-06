@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-label="Fleet layout. A developer runs rekcod app deploy against the controller, which keeps state in SQLite and places instances on Mac mini nodes over TLS. Visitors reach the edge, which gets routes and bans from the controller and forwards requests to instances on the nodes.">
+<style>
+svg{--d-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--d-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--d-bg:#ffffff;--d-panel:#eef1f5;--d-surface:#ffffff;--d-fg:#1f2328;--d-muted:#59636e;--d-faint:#8c959f;--d-line:#6e7781;--d-rule:#d8dee4;--d-accent:#0969da;--d-accent-soft:#ddf4ff;--d-warm:#bc4c00;--d-s-rekcod:#0969da;--d-s-orb:#e16f24;--d-s-native:#a5adb6;}
+@media (prefers-color-scheme: dark){svg{--d-bg:#0d1117;--d-panel:#161b22;--d-surface:#0d1117;--d-fg:#e6edf3;--d-muted:#9198a1;--d-faint:#6e7681;--d-line:#8b949e;--d-rule:#30363d;--d-accent:#4493f8;--d-accent-soft:#122d4f;--d-warm:#f0883e;--d-s-rekcod:#4493f8;--d-s-orb:#db6d28;--d-s-native:#6e7681;}}
+.d-panel { fill: var(--d-panel); stroke: none; }
+.d-box { fill: var(--d-surface); stroke: var(--d-line); stroke-width: 1; }
+.d-own { fill: var(--d-accent-soft); stroke: var(--d-accent); stroke-width: 1.5; }
+.d-fade { opacity: 0.45; }
+.d-t { font-family: var(--d-sans); font-size: 14px; font-weight: 600; fill: var(--d-fg); }
+.d-tm { font-family: var(--d-mono); font-size: 13px; font-weight: 500; fill: var(--d-fg); }
+.d-s { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); }
+.d-sm { font-family: var(--d-mono); font-size: 11.5px; fill: var(--d-muted); }
+.d-h { font-family: var(--d-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.d-l { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.d-lm { font-family: var(--d-mono); font-size: 12px; fill: var(--d-fg); }
+.d-halo { paint-order: stroke; stroke: var(--d-bg); stroke-width: 6px; stroke-linejoin: round; }
+.d-halo-p { paint-order: stroke; stroke: var(--d-panel); stroke-width: 6px; stroke-linejoin: round; }
+.d-arrow { stroke: var(--d-line); stroke-width: 1.5; fill: none; }
+.d-arrow-hot { stroke: var(--d-warm); stroke-width: 2.5; fill: none; }
+.d-arrow-own { stroke: var(--d-accent); stroke-width: 2; fill: none; }
+.d-arrow-faint { stroke: var(--d-faint); stroke-width: 1.25; fill: none; stroke-dasharray: 4 4; }
+.d-bound { stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 5 5; }
+.d-x { stroke: var(--d-warm); stroke-width: 2; stroke-linecap: round; }
+.d-mk { fill: var(--d-line); }
+.d-mk-hot { fill: var(--d-warm); }
+.d-mk-own { fill: var(--d-accent); }
+.d-mk-faint { fill: var(--d-faint); }
+.d-cell-on { fill: var(--d-accent); }
+.d-cell-off { fill: var(--d-surface); stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 3 2; }
+.d-base { fill: var(--d-panel); stroke: var(--d-line); stroke-width: 1; }
+.c-grid { stroke: var(--d-rule); stroke-width: 1; }
+.c-axis { stroke: var(--d-line); stroke-width: 1; }
+.c-tick { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); font-variant-numeric: tabular-nums; }
+.c-group { font-family: var(--d-sans); font-size: 13.5px; font-weight: 600; fill: var(--d-fg); }
+.c-val { font-family: var(--d-sans); font-size: 12px; fill: var(--d-fg); font-variant-numeric: tabular-nums; }
+.c-key { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.c-sep { font-family: var(--d-sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.c-rekcod { fill: var(--d-s-rekcod); }
+.c-orb { fill: var(--d-s-orb); }
+.c-native { fill: var(--d-s-native); }
+</style>
+  <defs>
+    <marker id="d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="d6-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-own"/></marker>
+  </defs>
+  <rect class="d-box" x="16" y="40" width="190" height="52" rx="6"/>
+  <text class="d-tm" x="111" y="62" text-anchor="middle">rekcod app deploy</text>
+  <text class="d-s" x="111" y="80" text-anchor="middle">pushed HEAD + rekcod.toml</text>
+  <rect class="d-box" x="16" y="196" width="190" height="52" rx="6"/>
+  <text class="d-t" x="111" y="218" text-anchor="middle">visitors</text>
+  <text class="d-s" x="111" y="236" text-anchor="middle">via cloudflared or tailnet</text>
+
+  <rect class="d-own" x="262" y="30" width="200" height="72" rx="6"/>
+  <text class="d-t" x="362" y="56" text-anchor="middle">controller</text>
+  <text class="d-s" x="362" y="74" text-anchor="middle">fleet.db (SQLite), its own CA</text>
+  <text class="d-s" x="362" y="90" text-anchor="middle">placement, health checks</text>
+  <rect class="d-own" x="262" y="186" width="200" height="72" rx="6"/>
+  <text class="d-t" x="362" y="212" text-anchor="middle">edge</text>
+  <text class="d-s" x="362" y="230" text-anchor="middle">routes &lt;app&gt;.&lt;domain&gt;</text>
+  <text class="d-s" x="362" y="246" text-anchor="middle">rate limits, bans, wakes</text>
+
+  <line class="d-arrow" x1="206" y1="66" x2="261" y2="66" marker-end="url(#d6-a)"/>
+  <line class="d-arrow" x1="206" y1="222" x2="261" y2="222" marker-end="url(#d6-a)"/>
+  <line class="d-arrow-own" x1="362" y1="186" x2="362" y2="103" marker-end="url(#d6-o)"/>
+  <text class="d-s d-halo" x="372" y="148">routes, bans, wake</text>
+
+  <rect class="d-panel" x="580" y="16" width="304" height="260" rx="10"/>
+  <text class="d-h" x="596" y="42">nodes: Mac minis</text>
+  <rect class="d-box" x="596" y="54" width="272" height="60" rx="6"/>
+  <text class="d-t" x="612" y="78">mini-1</text>
+  <text class="d-s" x="612" y="98">VMs: web, api, nightly job</text>
+  <rect class="d-box" x="596" y="126" width="272" height="60" rx="6"/>
+  <text class="d-t" x="612" y="150">mini-2</text>
+  <text class="d-s" x="612" y="170">VMs: web replica, preview web-pr-12</text>
+  <rect class="d-box" x="596" y="198" width="272" height="60" rx="6"/>
+  <text class="d-t" x="612" y="222">mini-3</text>
+  <text class="d-s" x="612" y="242">VMs: agent sandboxes, sleeping app</text>
+
+  <line class="d-arrow-own" x1="462" y1="66" x2="579" y2="66" marker-end="url(#d6-o)"/>
+  <text class="d-s d-halo" x="520" y="58" text-anchor="middle">place, deploy (TLS)</text>
+  <line class="d-arrow" x1="462" y1="222" x2="579" y2="222" marker-end="url(#d6-a)"/>
+  <text class="d-s d-halo" x="520" y="214" text-anchor="middle">to an instance</text>
+</svg>

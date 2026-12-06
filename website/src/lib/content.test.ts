@@ -26,6 +26,8 @@ describe('repository Markdown', () => {
     expect(resolveLink('missing.md', 'README.md', files)).toBe('https://github.com/TimMikeladze/rekcod/blob/main/missing.md');
     expect(resolveLink('getting-started.md?view=all#install', 'docs/README.md', files)).toBe('/docs/getting-started/?view=all#install');
     expect(resolveLink('getting-started.md#L110', 'docs/README.md', files)).toBe('https://github.com/TimMikeladze/rekcod/blob/main/docs/getting-started.md#L110');
+    expect(resolveLink('docs/blog/some-post.md#ports', 'README.md', files)).toBe('/blog/some-post/#ports');
+    expect(resolveLink('README.md', 'docs/blog/some-post.md', files)).toBe('/blog/');
   });
 
   test('renders GFM and GitHub heading IDs while removing executable HTML', async () => {

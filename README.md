@@ -3,6 +3,9 @@
 rekcod is an open source Docker Desktop alternative for Apple Silicon Macs. It runs
 Docker Engine in a Linux VM and uses your existing Docker commands and Compose files.
 
+[How rekcod runs Docker on a Mac](docs/blog/how-rekcod-runs-docker-on-a-mac.md) explains why
+it's built this way and what we measured.
+
 ## Run your first container
 
 On an Apple Silicon Mac:

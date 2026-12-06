@@ -2,6 +2,9 @@
 !vercel.json
 !README.md
 !CHANGELOG.md
+!docs
+!docs/blog
+!docs/blog/**
 !website
 !website/**
 website/node_modules

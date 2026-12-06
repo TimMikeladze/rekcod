@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../lib/blog';
+import { repository } from '../../lib/content';
+
+const list = posts();
+---
+<Base title="rekcod blog" description="Posts on how rekcod is built and what was measured along the way." path="/blog/">
+  <main id="main" class="blog shell">
+    <h1>Blog</h1>
+    <ul class="blog-list">
+      {list.map((p) => (
+        <li>
+          <time datetime={p.date}>{p.dateText}</time>
+          <h2><a href={`/blog/${p.slug}/`}>{p.title}</a></h2>
+          <p>{p.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="doc-meta"><a href={`${repository}/tree/main/docs/blog`}>The posts are Markdown in docs/blog</a></p>
+  </main>
+</Base>

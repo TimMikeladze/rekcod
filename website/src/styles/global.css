@@ -1,4 +1,4 @@
-@layer reset, tokens, base, layout, components, prose, docs, responsive;
+@layer reset, tokens, base, layout, components, prose, docs, blog, responsive;
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
@@ -296,6 +296,76 @@
   .not-found { padding-block: 8rem 4rem; text-align: center; }
   .not-found h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.04em; }
   .not-found p { margin: 1rem 0 2rem; color: var(--soft); }
+}
+
+@layer blog {
+  .post-head { margin-bottom: 2rem; }
+  .post-head h1 { font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -.04em; line-height: 1.1; }
+  .post-meta { margin-bottom: .8rem; font-size: .85rem; color: var(--soft); }
+  .post-meta a { color: var(--soft); }
+  .post-meta a:hover { color: var(--ink); }
+  /* Figures are the SVG files in docs/blog/, inlined without their own <style>; these
+     variables give them the site's colors in both themes. */
+  .post-fig {
+    margin: 1.8rem 0;
+    --d-bg: var(--paper); --d-panel: var(--band); --d-surface: var(--raise);
+    --d-fg: var(--ink); --d-muted: var(--soft); --d-line: var(--soft); --d-rule: var(--line);
+    --d-faint: color-mix(in oklab, var(--soft) 60%, var(--paper));
+    --d-accent: var(--accent); --d-accent-soft: color-mix(in oklab, var(--accent) 16%, var(--paper));
+    --d-warm: light-dark(oklch(55% .17 45), oklch(72% .16 50));
+    --d-s-rekcod: var(--accent); --d-s-orb: light-dark(oklch(62% .17 45), oklch(68% .16 50));
+    --d-s-native: color-mix(in oklab, var(--soft) 65%, var(--paper));
+    --d-sans: var(--sans); --d-mono: var(--mono);
+  }
+  .post-fig-scroll { overflow-x: auto; }
+  .post-fig svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .post-fig figcaption { margin-top: .7rem; font-size: .88rem; line-height: 1.55; color: var(--soft); }
+  .post-fig figcaption strong, .post-fig figcaption a { color: var(--ink); }
+  .post-fig .d-panel { fill: var(--d-panel); stroke: none; }
+  .post-fig .d-box { fill: var(--d-surface); stroke: var(--d-line); stroke-width: 1; }
+  .post-fig .d-own { fill: var(--d-accent-soft); stroke: var(--d-accent); stroke-width: 1.5; }
+  .post-fig .d-fade { opacity: 0.45; }
+  .post-fig .d-t { font-family: var(--d-sans); font-size: 14px; font-weight: 600; fill: var(--d-fg); }
+  .post-fig .d-tm { font-family: var(--d-mono); font-size: 13px; font-weight: 500; fill: var(--d-fg); }
+  .post-fig .d-s { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); }
+  .post-fig .d-sm { font-family: var(--d-mono); font-size: 11.5px; fill: var(--d-muted); }
+  .post-fig .d-h { font-family: var(--d-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+  .post-fig .d-l { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+  .post-fig .d-lm { font-family: var(--d-mono); font-size: 12px; fill: var(--d-fg); }
+  .post-fig .d-halo { paint-order: stroke; stroke: var(--d-bg); stroke-width: 6px; stroke-linejoin: round; }
+  .post-fig .d-halo-p { paint-order: stroke; stroke: var(--d-panel); stroke-width: 6px; stroke-linejoin: round; }
+  .post-fig .d-arrow { stroke: var(--d-line); stroke-width: 1.5; fill: none; }
+  .post-fig .d-arrow-hot { stroke: var(--d-warm); stroke-width: 2.5; fill: none; }
+  .post-fig .d-arrow-own { stroke: var(--d-accent); stroke-width: 2; fill: none; }
+  .post-fig .d-arrow-faint { stroke: var(--d-faint); stroke-width: 1.25; fill: none; stroke-dasharray: 4 4; }
+  .post-fig .d-bound { stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 5 5; }
+  .post-fig .d-x { stroke: var(--d-warm); stroke-width: 2; stroke-linecap: round; }
+  .post-fig .d-mk { fill: var(--d-line); }
+  .post-fig .d-mk-hot { fill: var(--d-warm); }
+  .post-fig .d-mk-own { fill: var(--d-accent); }
+  .post-fig .d-mk-faint { fill: var(--d-faint); }
+  .post-fig .d-cell-on { fill: var(--d-accent); }
+  .post-fig .d-cell-off { fill: var(--d-surface); stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 3 2; }
+  .post-fig .d-base { fill: var(--d-panel); stroke: var(--d-line); stroke-width: 1; }
+  .post-fig .c-grid { stroke: var(--d-rule); stroke-width: 1; }
+  .post-fig .c-axis { stroke: var(--d-line); stroke-width: 1; }
+  .post-fig .c-tick { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); font-variant-numeric: tabular-nums; }
+  .post-fig .c-group { font-family: var(--d-sans); font-size: 13.5px; font-weight: 600; fill: var(--d-fg); }
+  .post-fig .c-val { font-family: var(--d-sans); font-size: 12px; fill: var(--d-fg); font-variant-numeric: tabular-nums; }
+  .post-fig .c-key { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+  .post-fig .c-sep { font-family: var(--d-sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+  .post-fig .c-rekcod { fill: var(--d-s-rekcod); }
+  .post-fig .c-orb { fill: var(--d-s-orb); }
+  .post-fig .c-native { fill: var(--d-s-native); }
+  .blog { max-width: 76ch; padding-block: 3rem clamp(4rem, 8vw, 7rem); }
+  .blog h1 { font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -.04em; margin-bottom: 2rem; }
+  .blog-list { list-style: none; }
+  .blog-list li { padding-block: 1.5rem; border-top: 1px solid var(--line-soft); }
+  .blog-list time { font-size: .85rem; color: var(--soft); }
+  .blog-list h2 { margin: .3rem 0 .5rem; font-size: 1.35rem; letter-spacing: -.02em; }
+  .blog-list h2 a { text-decoration: none; }
+  .blog-list h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .18em; }
+  .blog-list p { color: var(--body); }
 }
 
 @layer responsive {

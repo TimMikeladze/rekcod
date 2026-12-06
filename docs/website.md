@@ -9,6 +9,8 @@ uses examples from README.md. The reference page renders the whole README.
 | --- | --- |
 | `/` | The argument for rekcod: install, why Docker on a Mac needs a VM, what crosses between macOS and Linux, why it's built this way, the commands it adds, switching, benchmarks and limitations |
 | `/docs/` | README.md in full, with a sticky contents column and the Mermaid diagrams |
+| `/blog/` | Every post in `docs/blog/`, newest first |
+| `/blog/SLUG/` | `docs/blog/SLUG.md`, with its SVG figures inlined |
 | `/llms.txt`, `/AGENTS.md`, `/index.md` | The landing page's model as Markdown, for agents |
 | `/sitemap.xml`, `/robots.txt` | Generated from the same model |
 | `/og.png` | 1200x630 card, rendered from `website/scripts/og-card.html` and committed |
@@ -33,6 +35,36 @@ README fenced block or table, resolved at build time by `website/src/lib/readme.
   README's sequence diagram. The page shows the messages from the FSEvents one onward.
 - `list("limitations")`: the list under a README section, shown as it is with its `#anchor`
   links pointed at `/docs/`.
+
+## Blog
+
+Posts are Markdown files in `docs/blog/`, so GitHub renders them as they are, and
+`docs/blog/README.md` lists them there. `website/src/lib/blog.ts` reads every other `.md`
+in that directory and the site builds `/blog/SLUG/` from it. A post file starts with:
+
+```md
+# Title
+
+December 6, 2026
+
+The opening paragraph, which is also the meta description (160 characters at most).
+```
+
+The loader fails the build when the date line or the description doesn't fit that shape.
+
+Figures are standalone SVG files beside the post (`docs/blog/SLUG/NAME.svg`), referenced
+as images, each in its own paragraph, optionally followed by an italic paragraph that
+becomes the caption. Each file carries a `<style>` with light and dark colors for GitHub.
+The site inlines the file without that `<style>`, and `global.css` (layer `blog`) gives
+the same class names the site's tokens, so figures follow the theme toggle. Any other image
+in a post fails the build: the pages load nothing remote.
+
+Unlike the landing page, a post can compare rekcod with other engines. Every number in a
+post names where it was measured; numbers from the design docs that were folded into the
+README link to those docs at the commit before they were removed. Links from the README to
+`docs/blog/*.md` go to `/blog/` on the site.
+
+`.vercelignore` uploads `docs/blog/`; without it the Vercel build has no posts.
 
 ## Landing page sections
 

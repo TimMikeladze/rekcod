@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-label="rekcod architecture. On the Mac, the docker CLI talks to rekcodd through a socket. rekcodd talks to rekcod-agent in the guest over five vsock ports: 2375 Docker API, 2376 published ports, 2377 control, 2378 DNS and 2379 for host.docker.internal. The agent fronts upstream dockerd. APFS is shared into the guest kernel over virtio-fs, and FSEvents feeds rekcodd.">
+<style>
+svg{--d-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--d-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--d-bg:#ffffff;--d-panel:#eef1f5;--d-surface:#ffffff;--d-fg:#1f2328;--d-muted:#59636e;--d-faint:#8c959f;--d-line:#6e7781;--d-rule:#d8dee4;--d-accent:#0969da;--d-accent-soft:#ddf4ff;--d-warm:#bc4c00;--d-s-rekcod:#0969da;--d-s-orb:#e16f24;--d-s-native:#a5adb6;}
+@media (prefers-color-scheme: dark){svg{--d-bg:#0d1117;--d-panel:#161b22;--d-surface:#0d1117;--d-fg:#e6edf3;--d-muted:#9198a1;--d-faint:#6e7681;--d-line:#8b949e;--d-rule:#30363d;--d-accent:#4493f8;--d-accent-soft:#122d4f;--d-warm:#f0883e;--d-s-rekcod:#4493f8;--d-s-orb:#db6d28;--d-s-native:#6e7681;}}
+.d-panel { fill: var(--d-panel); stroke: none; }
+.d-box { fill: var(--d-surface); stroke: var(--d-line); stroke-width: 1; }
+.d-own { fill: var(--d-accent-soft); stroke: var(--d-accent); stroke-width: 1.5; }
+.d-fade { opacity: 0.45; }
+.d-t { font-family: var(--d-sans); font-size: 14px; font-weight: 600; fill: var(--d-fg); }
+.d-tm { font-family: var(--d-mono); font-size: 13px; font-weight: 500; fill: var(--d-fg); }
+.d-s { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); }
+.d-sm { font-family: var(--d-mono); font-size: 11.5px; fill: var(--d-muted); }
+.d-h { font-family: var(--d-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.d-l { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.d-lm { font-family: var(--d-mono); font-size: 12px; fill: var(--d-fg); }
+.d-halo { paint-order: stroke; stroke: var(--d-bg); stroke-width: 6px; stroke-linejoin: round; }
+.d-halo-p { paint-order: stroke; stroke: var(--d-panel); stroke-width: 6px; stroke-linejoin: round; }
+.d-arrow { stroke: var(--d-line); stroke-width: 1.5; fill: none; }
+.d-arrow-hot { stroke: var(--d-warm); stroke-width: 2.5; fill: none; }
+.d-arrow-own { stroke: var(--d-accent); stroke-width: 2; fill: none; }
+.d-arrow-faint { stroke: var(--d-faint); stroke-width: 1.25; fill: none; stroke-dasharray: 4 4; }
+.d-bound { stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 5 5; }
+.d-x { stroke: var(--d-warm); stroke-width: 2; stroke-linecap: round; }
+.d-mk { fill: var(--d-line); }
+.d-mk-hot { fill: var(--d-warm); }
+.d-mk-own { fill: var(--d-accent); }
+.d-mk-faint { fill: var(--d-faint); }
+.d-cell-on { fill: var(--d-accent); }
+.d-cell-off { fill: var(--d-surface); stroke: var(--d-faint); stroke-width: 1; stroke-dasharray: 3 2; }
+.d-base { fill: var(--d-panel); stroke: var(--d-line); stroke-width: 1; }
+.c-grid { stroke: var(--d-rule); stroke-width: 1; }
+.c-axis { stroke: var(--d-line); stroke-width: 1; }
+.c-tick { font-family: var(--d-sans); font-size: 12px; fill: var(--d-muted); font-variant-numeric: tabular-nums; }
+.c-group { font-family: var(--d-sans); font-size: 13.5px; font-weight: 600; fill: var(--d-fg); }
+.c-val { font-family: var(--d-sans); font-size: 12px; fill: var(--d-fg); font-variant-numeric: tabular-nums; }
+.c-key { font-family: var(--d-sans); font-size: 12.5px; fill: var(--d-fg); }
+.c-sep { font-family: var(--d-sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--d-muted); }
+.c-rekcod { fill: var(--d-s-rekcod); }
+.c-orb { fill: var(--d-s-orb); }
+.c-native { fill: var(--d-s-native); }
+</style>
+  <defs>
+    <marker id="d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="d2-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-own"/></marker>
+  </defs>
+  <rect class="d-panel" x="16" y="36" width="280" height="388" rx="10"/>
+  <rect class="d-panel" x="600" y="36" width="304" height="388" rx="10"/>
+  <text class="d-h" x="32" y="62">macOS</text>
+  <text class="d-h" x="616" y="62">Linux VM (Virtualization.framework)</text>
+
+  <rect class="d-box" x="32" y="76" width="248" height="44" rx="6"/>
+  <text class="d-t" x="156" y="95" text-anchor="middle">docker CLI, compose, SDKs</text>
+  <text class="d-sm" x="156" y="111" text-anchor="middle">rekcod docker context</text>
+  <line class="d-arrow" x1="156" y1="120" x2="156" y2="149" marker-end="url(#d2-a)"/>
+  <text class="d-sm d-halo-p" x="166" y="140">docker.sock</text>
+
+  <rect class="d-own" x="32" y="150" width="248" height="172" rx="6"/>
+  <text class="d-t" x="48" y="174">rekcodd</text>
+  <text class="d-s" x="110" y="174">the daemon on the Mac</text>
+  <text class="d-s" x="48" y="204">Docker socket proxy</text>
+  <text class="d-s" x="48" y="232">listeners for published ports</text>
+  <text class="d-s" x="48" y="260">FSEvents watcher, clock push</text>
+  <text class="d-s" x="48" y="288">DNS bridge to the Mac's resolvers</text>
+  <text class="d-s" x="48" y="312">elastic memory device</text>
+
+  <rect class="d-box" x="32" y="356" width="248" height="52" rx="6"/>
+  <text class="d-t" x="156" y="377" text-anchor="middle">APFS</text>
+  <text class="d-sm" x="156" y="395" text-anchor="middle">/Users, /Volumes, /private</text>
+  <line class="d-arrow" x1="156" y1="356" x2="156" y2="323" marker-end="url(#d2-a)"/>
+  <text class="d-s d-halo-p" x="166" y="344">FSEvents</text>
+
+  <text class="d-h d-halo" x="448" y="168" text-anchor="middle">vsock, no network path</text>
+  <line class="d-arrow-own" x1="280" y1="200" x2="615" y2="200" marker-end="url(#d2-o)"/>
+  <text class="d-lm d-halo" x="448" y="193" text-anchor="middle">2375  Docker API</text>
+  <line class="d-arrow-own" x1="280" y1="228" x2="615" y2="228" marker-end="url(#d2-o)"/>
+  <text class="d-lm d-halo" x="448" y="221" text-anchor="middle">2376  published ports</text>
+  <line class="d-arrow-own" x1="280" y1="256" x2="615" y2="256" marker-end="url(#d2-o)"/>
+  <text class="d-lm d-halo" x="448" y="249" text-anchor="middle">2377  control: file events, clock</text>
+  <line class="d-arrow-own" x1="616" y1="284" x2="281" y2="284" marker-end="url(#d2-o)"/>
+  <text class="d-lm d-halo" x="448" y="277" text-anchor="middle">2378  DNS questions</text>
+  <line class="d-arrow-own" x1="616" y1="312" x2="281" y2="312" marker-end="url(#d2-o)"/>
+  <text class="d-lm d-halo" x="448" y="305" text-anchor="middle">2379  host.docker.internal</text>
+
+  <rect class="d-own" x="616" y="150" width="132" height="172" rx="6"/>
+  <text class="d-tm" x="682" y="230" text-anchor="middle">rekcod-</text>
+  <text class="d-tm" x="682" y="247" text-anchor="middle">agent</text>
+
+  <rect class="d-box" x="764" y="150" width="124" height="74" rx="6"/>
+  <text class="d-t" x="826" y="178" text-anchor="middle">dockerd 29.9.3</text>
+  <text class="d-s" x="826" y="196" text-anchor="middle">+ BuildKit,</text>
+  <text class="d-s" x="826" y="211" text-anchor="middle">upstream</text>
+  <line class="d-arrow" x1="748" y1="187" x2="763" y2="187" marker-end="url(#d2-a)"/>
+
+  <rect class="d-box" x="764" y="248" width="124" height="74" rx="6"/>
+  <text class="d-t" x="826" y="280" text-anchor="middle">containers</text>
+  <text class="d-s" x="826" y="297" text-anchor="middle">your images</text>
+  <line class="d-arrow" x1="826" y1="224" x2="826" y2="247" marker-end="url(#d2-a)"/>
+
+  <rect class="d-own" x="616" y="356" width="272" height="52" rx="6"/>
+  <text class="d-t" x="752" y="377" text-anchor="middle">guest kernel 7.3</text>
+  <text class="d-s" x="752" y="395" text-anchor="middle">patched fuse/virtiofs cache</text>
+  <line class="d-arrow-own" x1="682" y1="322" x2="682" y2="355" marker-end="url(#d2-o)"/>
+  <text class="d-sm d-halo-p" x="690" y="344">rekcod_notify</text>
+
+  <line class="d-arrow" x1="281" y1="382" x2="615" y2="382" marker-start="url(#d2-a)" marker-end="url(#d2-a)"/>
+  <text class="d-l d-halo" x="448" y="373" text-anchor="middle">virtio-fs, mounted at the same paths</text>
+</svg>

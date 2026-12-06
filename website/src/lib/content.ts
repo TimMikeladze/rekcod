@@ -50,6 +50,8 @@ export function resolveLink(href: string, file: string, files: Set<string>): str
   try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
   const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), decoded));
   if (files.has(target) && !/#L\d+(?:-L\d+)?$/.test(suffix)) return routeFor(target) + suffix;
+  const post = target.match(/^docs\/blog\/([\w-]+)\.md$/);
+  if (post && !/#L\d/.test(suffix)) return (post[1] === 'README' ? '/blog/' : `/blog/${post[1]}/`) + suffix;
   return `${repository}/blob/main/${target.split('/').map(encodeURIComponent).join('/')}${suffix}`;
 }
 

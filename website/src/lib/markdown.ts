@@ -95,6 +95,7 @@ export function llmsTxt(l: Landing): string {
     '## Links',
     [
       `- [Documentation (the README in full)](${url('/docs/')})`,
+      `- [Blog](${url('/blog/')})`,
       `- [How to use rekcod as an agent](${url('/AGENTS.md')})`,
       `- [This page as Markdown](${url('/index.md')})`,
       `- [Repository](${repository})`,

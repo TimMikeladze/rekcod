@@ -1,6 +1,7 @@
 import { url } from '../lib/landing';
+import { posts } from '../lib/blog';
 
-export const pages = ['/', '/docs/'];
+export const pages = ['/', '/docs/', '/blog/', ...posts().map((p) => `/blog/${p.slug}/`)];
 
 export function GET() {
   const urls = pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('');

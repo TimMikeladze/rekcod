@@ -22,7 +22,8 @@
   h1 { max-width: 505px; font-size: 68px; line-height: 1.05; letter-spacing: -.04em; }
   h1::first-line { color: #fafaff; }
   h1, span { color: #a5b4ff; }
-  img { position: absolute; bottom: 0; left: 580px; width: 620px; mask-image: linear-gradient(transparent,black 10%),linear-gradient(90deg,transparent,black 6%),linear-gradient(transparent 75%,black 82%); mask-composite: intersect, add; }
+  span { display: flex; align-items: center; gap: 12px; }
+  main > img { position: absolute; bottom: 0; left: 580px; width: 620px; mask-image: linear-gradient(transparent,black 10%),linear-gradient(90deg,transparent,black 6%),linear-gradient(transparent 75%,black 82%); mask-composite: intersect, add; }
   body::before {
     content: '';
     position: absolute;
@@ -35,7 +36,7 @@
   }
 </style>
 <main>
-  <span>rekcod</span>
+  <span><img src="../public/logo.svg" alt="" width="64" height="64">rekcod</span>
   <h1>Docker Engine on Apple Silicon</h1>
   <img src="../public/whale.webp" alt="">
 </main>

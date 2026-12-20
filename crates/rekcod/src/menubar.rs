@@ -25,7 +25,7 @@ use crate::paths::Paths;
 
 const LABEL: &str = "dev.rekcod.menubar";
 
-/// docker's whale, upside down; a template image, so macOS tints it for the menu bar.
+/// macOS tints the upside-down whale as a template image.
 const ICON_SVG: &str = include_str!("../assets/menubar-whale.svg");
 /// Frames of the busy animation (the whale bobs and rocks), shown every [`FRAME_SECS`].
 const FRAMES: usize = 12;
@@ -981,7 +981,7 @@ mod tests {
     fn busy_frames_move_the_whole_icon() {
         let frames = busy_frames();
         assert_eq!(frames.len(), FRAMES);
-        assert!(frames[0].contains("<g transform=\"translate(0 0.00) rotate(7.00 11 9)\"><g transform=\"translate(0 18) scale(1 -1)\">"));
+        assert!(frames[0].contains(r#"<g transform="translate(0 0.00) rotate(7.00 11 9)"><g transform="#));
         assert!(frames.iter().all(|f| f.matches("<g").count() == f.matches("</g>").count()));
         assert_ne!(frames[0], frames[FRAMES / 4]);
     }

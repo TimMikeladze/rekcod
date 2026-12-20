@@ -64,13 +64,6 @@
     document.getElementById('for-humans').checked = true;
   });
 
-  function revealExample() {
-    var details = document.querySelector('section:target > details:first-child');
-    if (details) details.open = true;
-  }
-  revealExample();
-  window.addEventListener('hashchange', revealExample);
-
   function announce(text) { if (status) status.textContent = text; }
   function copy(button, text) {
     navigator.clipboard.writeText(text).then(function () {
@@ -176,6 +169,17 @@
   }
 
   // The landing page used to be the whole README; send its old anchors to the docs.
-  var id = decodeURIComponent(location.hash.slice(1));
-  if (location.pathname === '/' && id && !document.getElementById(id)) location.replace('/docs/#' + encodeURIComponent(id));
+  function followFragment() {
+    if (!location.hash) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (location.pathname === '/' && id && !document.getElementById(id)) {
+      location.replace('/docs/#' + encodeURIComponent(id));
+      return;
+    }
+    var details = document.querySelector('section:target > details:first-child');
+    if (details) details.open = true;
+  }
+  followFragment();
+  window.addEventListener('hashchange', followFragment);
 })();

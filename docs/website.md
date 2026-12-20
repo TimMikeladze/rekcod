@@ -7,7 +7,7 @@ uses examples from README.md. The reference page renders the whole README.
 
 | Path | What it is |
 | --- | --- |
-| `/` | Install rekcod on an Apple Silicon Mac, explore the VM, run a project and check benchmark results and limitations |
+| `/` | Install rekcod on an Apple Silicon Mac, explore the VM, compare Docker Desktop with rekcod and check benchmark results |
 | `/docs/` | README.md in full, with a sticky contents column and the Mermaid diagrams |
 | `/blog/` | Every post in `docs/blog/`, newest first |
 | `/blog/SLUG/` | `docs/blog/SLUG.md`, with its SVG figures inlined |
@@ -59,7 +59,7 @@ The site inlines the file without that `<style>`, and `global.css` (layer `blog`
 the same class names the site's tokens, so figures follow the theme toggle. Any other image
 in a post fails the build: the pages load nothing remote.
 
-Unlike the landing page, a post can compare rekcod with other engines. Every number in a
+Posts can compare performance across engines. Every number in a
 post names where it was measured; numbers from the design docs that were folded into the
 README link to those docs at the commit before they were removed. Links from the README to
 `docs/blog/*.md` go to `/blog/` on the site.
@@ -75,16 +75,29 @@ README block without the shell prompts or line wraps.
 | Section | `landing.ts` key | Content |
 | --- | --- | --- |
 | Quick start | `start` | Install, start the VM and run hello-world, or copy the agent documentation command |
+| What changes on your Mac? | `comparison` | Compare startup, contexts, Compose, VM settings, bind mounts, networking and storage. Docker Desktop links point to Docker’s documentation |
 | How it works | `how`, `why` | Select a diagram label or open the notes on the Docker API, files, ports, CPU or memory |
 | File events and design | `files`, `decisions` | Expand the event sequence or read why rekcod uses separate disks |
 | Local development | `commands`, `capabilities` | Expand a task for its example, or follow its fragment link to open it directly |
 | Switching engines | `switching` | Import images and volumes from Docker Desktop or OrbStack |
 | Benchmarks | `figures`, `measured` | Four figures with the test machine and versions. Expand the output for the captured run and method |
-| Limitations | `limitations` | The README's full list |
+
+The full list of limitations stays in `/docs/#limitations` and `/llms.txt`. The footer
+links to the docs. The old `/#limitations` link redirects there on load or a fragment change.
 
 A reference that matches no block, or more than one, throws and fails the build. Captured
 output in the README comes from recorded runs. The benchmark section links to the commands and
 records the Mac, software versions and VM size used to measure them.
+
+## Regenerate the icons
+
+The original upside-down whale and star paths live in `website/src/lib/whale.ts`.
+From the repository root, run `node website/scripts/icons.mjs` after installing website
+dependencies. It writes both favicons, the dashboard Apple touch icon and the macOS
+menu bar template. The site and dashboard headers use the same artwork.
+
+Render `website/scripts/og-card.html` at 1200 by 630 and save the screenshot as
+`website/public/og.png` when the header or whale illustration changes.
 
 ## Pieces
 

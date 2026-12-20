@@ -31,8 +31,12 @@ const switchCode = await code(l.switching.example.block);
 const measuredText = await block(l.measured.text);
 const measuredMethod = await block(l.measured.method);
 const benchmark = consoleHtml(l.measured.terminal.block.value);
-const limitsText = await block(l.limitations.text);
-const limitsList = await block(l.limitations.list);
+const comparisonText = await inline(l.comparison.text);
+const rows = await Promise.all(l.comparison.rows.map(async row => ({
+  label: row.label,
+  desktop: await inline(row.desktop),
+  rekcod: await inline(row.rekcod),
+})));
 ---
 <Base title={l.title} description={l.description} path="/" markdown="/index.md">
   <main id="main">
@@ -76,6 +80,36 @@ const limitsList = await block(l.limitations.list);
             <a href="/index.md" data-copy-url="/index.md">Copy page as Markdown</a>
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="section shell comparison" id={l.comparison.id} aria-labelledby="compare-title">
+      <h2 id="compare-title">{l.comparison.title}</h2>
+      <p class="explain" set:html={comparisonText} />
+      <table aria-label="Docker Desktop and rekcod on Apple Silicon">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Task</span></th>
+            <th scope="col">Docker Desktop</th>
+            <th scope="col"><Icon name="mark" size={26} />rekcod</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td set:html={row.desktop} />
+              <td set:html={row.rekcod} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="comparison-links">
+        <a class="section-link" href={`#${l.switching.id}`}>Import images and volumes <Icon name="arrow" /></a>
+        <details>
+          <summary>Docker Desktop references</summary>
+          {l.comparison.references.map(r => <a href={r.href}>{r.label}</a>)}
+        </details>
       </div>
     </section>
 
@@ -194,21 +228,13 @@ const limitsList = await block(l.limitations.list);
       </details>
     </section>
 
-    <section class="section band" id={l.limitations.id} aria-labelledby="limitations-title">
+    <section class="section band" aria-labelledby="guides-title">
       <div class="shell split">
-        <div>
-          <h2 id="limitations-title">{l.limitations.title}</h2>
-          <div class="explain" set:html={limitsText} />
-        </div>
-        <div class="explain limits" set:html={limitsList} />
+        <h2 id="guides-title">More in the docs</h2>
+        <ul class="guide-links">
+          {l.guides.map(({ label, href }) => <li><a href={href}>{label} <Icon name="arrow" /></a></li>)}
+        </ul>
       </div>
-    </section>
-
-    <section class="section shell split" aria-labelledby="guides-title">
-      <h2 id="guides-title">More in the docs</h2>
-      <ul class="guide-links">
-        {l.guides.map(({ label, href }) => <li><a href={href}>{label} <Icon name="arrow" /></a></li>)}
-      </ul>
     </section>
   </main>
 </Base>

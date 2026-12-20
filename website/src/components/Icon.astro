@@ -1,8 +1,9 @@
 ---
 import {
-  siApple, siBun, siCloudflare, siDiscord, siDocker, siGithub, siGithubactions, siHomebrew,
+  siApple, siBun, siCloudflare, siDiscord, siGithub, siGithubactions, siHomebrew,
   siLinux, siModelcontextprotocol, siNodedotjs, siPython, siRust, siTailscale, siUv, siX,
 } from 'simple-icons';
+import { star, whale } from '../lib/whale';
 import type { BrandName, GlyphName } from '../lib/landing';
 
 // Glyphs: one stroked set on a 24 grid. Brand marks: simple-icons paths (CC0), solid.
@@ -27,7 +28,7 @@ const linkedin = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.
 
 const brands: Record<BrandName, { path: string; hex: string }> = {
   github: siGithub, x: siX, linkedin: { path: linkedin, hex: '0A66C2' }, discord: siDiscord,
-  apple: siApple, docker: siDocker, linux: siLinux, homebrew: siHomebrew, bun: siBun,
+  apple: siApple, linux: siLinux, homebrew: siHomebrew, bun: siBun,
   nodedotjs: siNodedotjs, python: siPython, uv: siUv, rust: siRust, tailscale: siTailscale,
   cloudflare: siCloudflare, githubactions: siGithubactions, modelcontextprotocol: siModelcontextprotocol,
 };
@@ -39,7 +40,10 @@ const luminance = (hex: string) => [0, 2, 4].reduce((sum, i, k) => sum + [0.2126
 const fill = color && brand && luminance(brand.hex) > 0.25 ? `#${brand.hex}` : 'currentColor';
 ---
 {name === 'mark' ? (
-  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(180 12 12)" d={siDocker.path} /></svg>
+  <svg class={className} width={size} height={size} viewBox="0 0 64 42" fill="currentColor" aria-hidden="true">
+    <path d={whale} fill-rule="evenodd" />
+    <path d={star} fill="var(--whale-star, var(--paper))" />
+  </svg>
 ) : glyph ? (
   <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={glyph} />
 ) : (

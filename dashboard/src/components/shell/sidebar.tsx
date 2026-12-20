@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Check, ChevronsUpDown, Menu, PanelLeft, Search, X } from "lucide-react"
@@ -33,14 +34,8 @@ const groupClass = "px-2.5 pt-4 pb-1 text-[11px] font-medium tracking-[0.04em] t
 /** Hidden while the sidebar is an icon rail. */
 const label = "rail:hidden"
 
-/** The rekcod mark: a rounded square with a whale-less container. */
 export function Mark({ size = 24 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="flex-none">
-      <rect width="24" height="24" rx="6" fill="var(--foreground)" />
-      <path d="M6 9.5h12v7H6zM9 9.5v7M12 9.5v7M15 9.5v7M8.5 6.5h7v3h-7z" fill="none" stroke="var(--background)" strokeWidth="1.5" strokeLinejoin="round" />
-    </svg>
-  )
+  return <Image src="/icon.svg" alt="" width={size} height={size} className="flex-none" unoptimized />
 }
 
 type Drawer = { open: boolean; setOpen: (o: boolean) => void; collapsed: boolean; toggleCollapsed: () => void }

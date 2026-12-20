@@ -36,6 +36,14 @@ function sections(l: Landing): string[] {
 /** The explanation sections between the quickstart and the commands. */
 function explanation(l: Landing): string[] {
   return [
+    `## ${l.comparison.title}`,
+    l.comparison.text,
+    [
+      '| On your Mac | Docker Desktop | rekcod |',
+      '| --- | --- | --- |',
+      ...l.comparison.rows.map(r => `| ${r.label} | ${r.desktop} | ${r.rekcod} |`),
+    ].join('\n'),
+    l.comparison.references.map(r => `[${r.label}](${r.href})`).join(', '),
     `## ${l.why.title}`,
     l.why.text,
     `## ${l.how.title}`,
@@ -75,8 +83,8 @@ export function pageMarkdown(l: Landing): string {
     fence('console', l.measured.terminal.block.value),
     l.measured.method,
     `[Benchmark commands and output](${url(l.measured.href)})`,
-    ...limitations(l),
     '## More in the docs',
+    `[Limitations](${url('/docs/#limitations')})`,
     l.guides.map(({ label, href }) => `- [${label}](${url(href)})`).join('\n'),
   ].join('\n\n') + '\n';
 }

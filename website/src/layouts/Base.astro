@@ -64,7 +64,7 @@ const year = landing.released.slice(0, 4);
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="bar">
-        <a class="brand" href="/"><Icon name="mark" size={35} />rekcod</a>
+        <a class="brand" href="/"><Icon name="mark" size={40} />rekcod</a>
         {path === '/' && <a class="release" href={`${href({ href: 'repo' })}/releases`}>v{landing.version}</a>}
         <nav id="main-nav" class="nav" aria-label="Main">
           {header.filter((l) => l.icon === 'text').map((l) => (
@@ -100,7 +100,7 @@ const year = landing.released.slice(0, 4);
           {footerIcons.map((l) => <a class="icon-link" href={href(l)}><Icon name={l.icon as any} size={18} /><span class="sr-only">{l.label}</span></a>)}
         </div>
         <div class="footer-bottom">
-          <span class="footer-mark"><span class="mark-tile mark-tile--small"><Icon name="mark" size={14} /></span>© {year} linesofcode</span>
+          <span class="footer-mark"><span class="mark-tile mark-tile--small"><Icon name="mark" size={18} /></span>© {year} linesofcode</span>
           <div class="theme-switch" role="group" aria-label="Theme">
             <button type="button" data-set-theme="system" aria-pressed="true"><Icon name="monitor" size={14} /><span class="sr-only">System theme</span></button>
             <button type="button" data-set-theme="light" aria-pressed="false"><Icon name="sun" size={14} /><span class="sr-only">Light theme</span></button>

@@ -16,7 +16,7 @@ export function url(pathname: string): string {
 }
 
 export type GlyphName = 'copy' | 'check' | 'book' | 'arrow' | 'sun' | 'moon' | 'monitor' | 'terminal' | 'file' | 'bot';
-export type BrandName = 'github' | 'x' | 'linkedin' | 'discord' | 'apple' | 'docker' | 'linux' | 'homebrew' | 'bun'
+export type BrandName = 'github' | 'x' | 'linkedin' | 'discord' | 'apple' | 'linux' | 'homebrew' | 'bun'
   | 'nodedotjs' | 'python' | 'uv' | 'rust' | 'tailscale' | 'cloudflare' | 'githubactions' | 'modelcontextprotocol';
 
 export interface Link {
@@ -27,6 +27,7 @@ export interface Link {
 }
 
 export const links: Link[] = [
+  { label: 'Compare', href: '/#compare', icon: 'text', where: ['header'] },
   { label: 'How it works', href: '/#how-it-works', icon: 'text', where: ['header'] },
   { label: 'Benchmarks', href: '/#benchmarks', icon: 'text', where: ['header'] },
   { label: 'Docs', href: '/docs/', icon: 'text', where: ['header'] },
@@ -236,6 +237,59 @@ export function buildLanding(readme: Readme, changelog: string) {
   const headline = ['Docker Engine', 'on Apple Silicon'];
   return {
     name: 'rekcod',
+    comparison: {
+      id: 'compare',
+      title: 'What changes on your Mac?',
+      text: 'Both setups run Docker Engine in a Linux VM. rekcod replaces the Mac app that manages the VM. You can keep your Docker CLI, Compose files and Buildx workflows.',
+      rows: [
+        {
+          label: 'Start the engine',
+          desktop: 'Open Docker Desktop.',
+          rekcod: `Run \`${diagram.startCommand}\`.`,
+        },
+        {
+          label: 'Docker context',
+          desktop: 'Desktop selects `desktop-linux` on startup.',
+          rekcod: 'Starting the VM selects `rekcod`. Stopping it restores your previous context.',
+        },
+        {
+          label: 'Start a project',
+          desktop: `\`${diagram.composeCommand}\``,
+          rekcod: `\`${diagram.composeCommand}\``,
+        },
+        {
+          label: 'Linux VM',
+          desktop: 'Choose Docker VMM or Apple’s Virtualization framework in Desktop settings.',
+          rekcod: 'The rekcod daemon boots the VM with Apple’s Virtualization framework.',
+        },
+        {
+          label: 'CPU and memory',
+          desktop: 'Set the CPU and memory limits in Docker Desktop settings.',
+          rekcod: 'Pass `--cpus` and `--memory` to `rekcod start` while the VM is stopped.',
+        },
+        {
+          label: 'Project files',
+          desktop: 'Desktop shares Mac folders with the VM for bind mounts.',
+          rekcod: 'virtio-fs shares your source at its Mac path. Edits trigger inotify events inside Linux.',
+        },
+        {
+          label: 'Published ports',
+          desktop: 'The Desktop backend forwards connections from your Mac into the VM.',
+          rekcod: 'The rekcod daemon listens on your Mac. Its Linux agent connects to the published port.',
+        },
+        {
+          label: 'Images and volumes',
+          desktop: 'Your existing data stays in the Docker Desktop disk image.',
+          rekcod: 'Use `rekcod import` to copy images and named volumes to a separate data disk.',
+        },
+      ],
+      references: [
+        { label: 'Docker contexts', href: 'https://docs.docker.com/desktop/setup/install/mac-permission-requirements/' },
+        { label: 'VM options', href: 'https://docs.docker.com/desktop/features/vmm/' },
+        { label: 'Resources and storage', href: 'https://docs.docker.com/desktop/settings-and-maintenance/settings/' },
+        { label: 'Networking', href: 'https://docs.docker.com/desktop/features/networking/' },
+      ],
+    },
     why: {
       id: 'why-a-vm',
       title: 'Docker on macOS',
@@ -293,12 +347,10 @@ export function buildLanding(readme: Readme, changelog: string) {
       guide: 'Import options',
     },
     limitations: {
-      id: 'limitations',
       title: 'Limitations',
       text: readme.paragraph("rekcod hasn't had an external security review").replace(/\]\(#/g, '](/docs/#'),
       list: limits.markdown.replace(/\]\(#/g, '](/docs/#'),
       items: limits.items,
-      href: '/docs/#limitations',
     },
     diagram,
     version: release.version,
@@ -333,7 +385,6 @@ export function buildLanding(readme: Readme, changelog: string) {
       { label: 'Use another Mac as your Docker engine', href: '/docs/#use-another-mac-as-your-docker-engine' },
       { label: 'Deploy an app to a Mac', href: '/docs/#deploy-an-app' },
       { label: 'Use the menu bar or web dashboard', href: '/docs/#manage-it-from-the-terminal-menu-bar-or-dashboard' },
-      { label: 'Review platform and networking limits', href: '/docs/#limitations' },
       { label: 'Read how rekcod runs Docker on a Mac', href: '/blog/how-rekcod-runs-docker-on-a-mac/' },
     ],
     agents: {

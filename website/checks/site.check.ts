@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { links, load, themeKey, url } from '../src/lib/landing';
+import { whale, star } from '../src/lib/whale';
 import { posts } from '../src/lib/blog';
 
 // Checks the built site in dist/. Run after `bun run build`: `bun run check:site`. Named
@@ -117,7 +118,7 @@ describe('built pages', () => {
 
   test('the explanation sections come in order, each a labelled section', () => {
     const html = pages.landing;
-    const ids = [landing.how.id, landing.why.id, landing.files.id, landing.decisions.id, landing.commands.id, landing.capabilities[0].id, landing.switching.id, landing.measured.id, landing.limitations.id];
+    const ids = [landing.comparison.id, landing.how.id, landing.why.id, landing.files.id, landing.decisions.id, landing.commands.id, landing.capabilities[0].id, landing.switching.id, landing.measured.id];
     let previous = html.indexOf('data-panel="agents"');
     for (const id of ids) {
       const at = html.indexOf(`id="${id}"`);
@@ -135,14 +136,31 @@ describe('built pages', () => {
       expect(at).toBeGreaterThan(step);
       step = at;
     }
-    const limits = html.slice(html.indexOf(`id="${landing.limitations.id}"`));
-    expect((limits.slice(0, limits.indexOf('</section>')).match(/<li>/g) ?? []).length).toBe(landing.limitations.items);
     const benchmarks = html.slice(html.indexOf(`id="${landing.measured.id}"`));
     expect(benchmarks).toContain('rekcod ready in');
     for (const figure of landing.figures) {
       expect(benchmarks).toContain(`<dt>${figure.label}</dt>`);
       expect(benchmarks).toContain(`<dd class="mono">${figure.value}</dd>`);
     }
+  });
+
+  test('compares the two Mac setups and keeps the limitations in the reference', () => {
+    const html = pages.landing;
+    const comparison = html.slice(html.indexOf('id="compare"'), html.indexOf('id="how-it-works"'));
+    expect(comparison).toContain('Docker Desktop</th>');
+    expect(comparison).toContain('rekcod</th>');
+    expect(comparison).toContain('desktop-linux');
+    expect(comparison.split(landing.diagram.composeCommand)).toHaveLength(3);
+    for (const row of landing.comparison.rows) {
+      expect(comparison).toContain(`scope="row">${row.label}</th>`);
+      expect(read('index.md')).toContain(`| ${row.label} | ${row.desktop} | ${row.rekcod} |`);
+    }
+    expect(html).not.toContain('id="limitations"');
+    expect(read('index.md')).not.toContain('## Limitations');
+    expect(html).toContain('href="/docs/#limitations"');
+    expect(pages.docs).toContain('id="limitations"');
+    const limits = read('llms.txt').split('## Limitations')[1].split('## Links')[0];
+    expect(limits.match(/^- /gm)).toHaveLength(landing.limitations.items);
   });
 
   test('agent files exist and the sitemap names only built files', () => {
@@ -161,6 +179,13 @@ describe('built pages', () => {
     expect(png.readUInt32BE(16)).toBe(1200);
     expect(png.readUInt32BE(20)).toBe(630);
     expect(statSync(path.join(dist, 'og.png')).size).toBeLessThan(300_000);
+  });
+
+  test('the favicon and page headers use the same whale and star', () => {
+    for (const part of [whale, star]) {
+      expect(read('logo.svg')).toContain(part);
+      for (const html of Object.values(pages)) expect(html).toContain(part);
+    }
   });
 
   test('header and footer carry the project links in order', () => {
@@ -200,7 +225,7 @@ describe('built pages', () => {
     expect(quickstart).toContain('aria-label="Copy install and run commands"');
     const copied = quickstart.match(/data-copy="([^"]*)"/)?.[1];
     expect(copied?.replace(/&#10;/g, '\n')).toBe(landing.start.example.block.value.replace(/&/g, '&amp;'));
-    const agents = html.slice(agentPanel, html.indexOf(`id="${landing.how.id}"`));
+    const agents = html.slice(agentPanel, html.indexOf(`id="${landing.comparison.id}"`));
     for (const [, href] of agents.matchAll(/href="([^"]+)"/g)) expect(existsSync(path.join(dist, href))).toBe(true);
   });
 

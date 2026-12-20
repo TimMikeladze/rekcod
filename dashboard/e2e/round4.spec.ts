@@ -234,5 +234,8 @@ test("the tab title counts problems and the icon is the rekcod mark", async ({ p
   await page.goto("/apps")
   await expect(page).toHaveTitle(/^\(\d+\) Apps · rekcod$/)
   await expect(page.locator('link[rel="icon"][href*="icon.svg"]')).toHaveCount(1)
+  const mark = page.locator('img[src="/icon.svg"]:visible').first()
+  await expect(mark).toBeVisible()
+  await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
   await expect(page.locator('link[rel="apple-touch-icon"][href*="apple-icon.png"]')).toHaveCount(1)
 })

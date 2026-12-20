@@ -33,6 +33,7 @@ const year = landing.released.slice(0, 4);
     <meta charset="utf-8" />
     <script is:inline src="/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {path === '/' && <link rel="preload" href="/whale.webp" as="image" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -59,22 +60,26 @@ const year = landing.released.slice(0, 4);
     <script is:inline type="application/ld+json" set:html={jsonLd} />
     <script is:inline defer src="/site.js"></script>
   </head>
-  <body>
+  <body class:list={{ home: path === '/' }}>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="bar">
-        <a class="brand" href="/">rekcod</a>
-        <nav class="nav" aria-label="Main">
+        <a class="brand" href="/"><Icon name="mark" size={35} />rekcod</a>
+        {path === '/' && <a class="release" href={`${href({ href: 'repo' })}/releases`}>v{landing.version}</a>}
+        <nav id="main-nav" class="nav" aria-label="Main">
           {header.filter((l) => l.icon === 'text').map((l) => (
             <a href={href(l)} aria-current={l.href === path ? 'page' : undefined}>{l.label}{external(href(l)) && <span class="ext" aria-hidden="true">↗</span>}</a>
           ))}
         </nav>
         <div class="icon-links">
           {header.filter((l) => l.icon !== 'text').map((l) => (
-            <a class="icon-link" href={href(l)}><Icon name={l.icon as any} size={18} /><span class="sr-only">{l.label}</span></a>
+            <a class="icon-link" href={href(l)}><Icon name={l.icon as any} size={19} /><span>{l.label}</span></a>
           ))}
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme: system. Click to change">
             <Icon name="monitor" class="t-system" /><Icon name="moon" class="t-dark" /><Icon name="sun" class="t-light" />
+          </button>
+          <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18"/></svg>
           </button>
         </div>
       </div>

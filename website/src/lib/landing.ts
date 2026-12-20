@@ -27,14 +27,14 @@ export interface Link {
 }
 
 export const links: Link[] = [
-  { label: 'Docs', href: '/docs/', icon: 'text', where: ['header'] },
-  { label: 'Blog', href: '/blog/', icon: 'text', where: ['header'] },
   { label: 'How it works', href: '/#how-it-works', icon: 'text', where: ['header'] },
   { label: 'Benchmarks', href: '/#benchmarks', icon: 'text', where: ['header'] },
+  { label: 'Docs', href: '/docs/', icon: 'text', where: ['header'] },
+  { label: 'Blog', href: '/blog/', icon: 'text', where: ['header'] },
   { label: 'Changelog', href: `${repository}/blob/main/CHANGELOG.md`, icon: 'text', where: ['header'] },
-  { label: 'TimMikeladze/rekcod on GitHub', href: 'repo', icon: 'github', where: ['header', 'footer'] },
-  { label: 'linesofcode on X', href: 'https://x.com/linesofcode', icon: 'x', where: ['header', 'footer'] },
-  { label: 'linesofcode on LinkedIn', href: 'https://www.linkedin.com/in/tim-mikeladze', icon: 'linkedin', where: ['header', 'footer'] },
+  { label: 'GitHub', href: 'repo', icon: 'github', where: ['header', 'footer'] },
+  { label: 'linesofcode on X', href: 'https://x.com/linesofcode', icon: 'x', where: ['footer'] },
+  { label: 'linesofcode on LinkedIn', href: 'https://www.linkedin.com/in/tim-mikeladze', icon: 'linkedin', where: ['footer'] },
   { label: 'linesofcode on Discord', href: 'https://discord.com/users/linesofcode', icon: 'discord', where: ['footer'] },
 ];
 
@@ -233,17 +233,18 @@ export function buildLanding(readme: Readme, changelog: string) {
 
   const limits = readme.list('limitations');
 
+  const headline = ['Docker Engine', 'on Apple Silicon'];
   return {
     name: 'rekcod',
     why: {
       id: 'why-a-vm',
-      title: 'Docker on a Mac runs in a Linux VM',
-      text: 'Containers are Linux processes, and macOS has no Linux kernel to run them. Every Docker setup on a Mac boots a Linux VM, and each `docker` command, file read and published port crosses from macOS into it. rekcod is the Mac side of that crossing. It boots the VM, shares your files, forwards ports and applies the Mac’s DNS settings. The engine inside is the `dockerd` Docker ships for Linux.',
+      title: 'Docker on macOS',
+      text: 'Linux containers need a Linux kernel. `rekcod start` downloads the guest image on first use, boots a Linux VM with Apple’s Virtualization framework and selects the `rekcod` Docker context. Docker Engine runs inside the VM.',
     },
     how: {
       id: 'how-it-works',
-      title: 'What crosses between macOS and Linux',
-      text: 'The drawing follows a `docker compose up -d` from your terminal to a running container. Beside it is how requests, files and ports cross into the guest, and how the VM uses the Mac’s CPU and memory.',
+      title: 'How it works',
+      text: 'Follow `docker compose up -d` from your Mac to a running container.',
       crossings,
     },
     files: {
@@ -281,12 +282,12 @@ export function buildLanding(readme: Readme, changelog: string) {
     },
     commands: {
       id: 'commands',
-      title: 'What you run',
+      title: 'Local development',
       text: 'Your `docker` and `docker compose` commands work as they are. These are the commands rekcod adds for local development.',
     },
     switching: {
       id: 'bring-your-images-and-volumes',
-      title: 'Try it beside Docker Desktop or OrbStack',
+      title: 'Switching from Docker Desktop or OrbStack',
       text: '`rekcod start` selects the `rekcod` Docker context and `rekcod stop` restores the one you had, so your current engine stays installed. `rekcod import` copies images and named volumes and leaves the originals at the source.',
       example: readme.snippet('rekcod import --from orbstack'),
       guide: 'Import options',
@@ -304,13 +305,13 @@ export function buildLanding(readme: Readme, changelog: string) {
     released: release.date,
     title: 'rekcod | Docker Engine on Apple Silicon',
     description: metaDescription(readme.intro),
-    h1: 'Docker Engine on Apple Silicon',
-    lede: 'rekcod is an open source Docker Desktop alternative. It runs upstream Docker Engine in a Linux VM using Apple’s Virtualization framework, so you can use your existing Docker commands, Compose files and Buildx workflows.',
-    meta: 'Open source · MIT license · Apple Silicon Macs',
+    headline,
+    h1: headline.join(' '),
+    lede: 'rekcod is an open source Docker Desktop alternative for Mac. Keep using your Docker commands, Compose files and Buildx workflows.',
     start: {
       id: 'run-your-first-container',
-      title: 'Install and run',
-      text: 'On first start, rekcod downloads the Linux guest image and selects the `rekcod` Docker context. If the Docker CLI is missing, rekcod installs it along with Compose and Buildx.',
+      title: 'Quick start',
+      text: 'Run these commands in Terminal to install rekcod, start the VM and run your first container. If the Docker CLI is missing, rekcod installs it with Compose and Buildx.',
       example: firstContainer,
       href: '/docs/#run-your-first-container',
     },

@@ -36,6 +36,41 @@
     label();
   }
 
+  var menu = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('main-nav');
+  if (menu && nav) {
+    function closeMenu() { menu.setAttribute('aria-expanded', 'false'); }
+    menu.addEventListener('click', function () {
+      var open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      if (!open) nav.querySelector('a').focus();
+    });
+    document.addEventListener('click', function (event) {
+      if (!menu.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('focusin', function (event) {
+      if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menu.focus();
+      }
+    });
+  }
+
+  var install = document.querySelector('.install');
+  if (install) install.addEventListener('click', function () {
+    document.getElementById('for-humans').checked = true;
+  });
+
+  function revealExample() {
+    var details = document.querySelector('section:target > details:first-child');
+    if (details) details.open = true;
+  }
+  revealExample();
+  window.addEventListener('hashchange', revealExample);
+
   function announce(text) { if (status) status.textContent = text; }
   function copy(button, text) {
     navigator.clipboard.writeText(text).then(function () {

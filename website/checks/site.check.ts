@@ -117,7 +117,7 @@ describe('built pages', () => {
 
   test('the explanation sections come in order, each a labelled section', () => {
     const html = pages.landing;
-    const ids = [landing.why.id, landing.how.id, landing.files.id, landing.decisions.id, landing.commands.id, landing.capabilities[0].id, landing.switching.id, landing.measured.id, landing.limitations.id];
+    const ids = [landing.how.id, landing.why.id, landing.files.id, landing.decisions.id, landing.commands.id, landing.capabilities[0].id, landing.switching.id, landing.measured.id, landing.limitations.id];
     let previous = html.indexOf('data-panel="agents"');
     for (const id of ids) {
       const at = html.indexOf(`id="${id}"`);
@@ -137,7 +137,12 @@ describe('built pages', () => {
     }
     const limits = html.slice(html.indexOf(`id="${landing.limitations.id}"`));
     expect((limits.slice(0, limits.indexOf('</section>')).match(/<li>/g) ?? []).length).toBe(landing.limitations.items);
-    expect(html.slice(html.indexOf(`id="${landing.measured.id}"`))).toContain('rekcod ready in');
+    const benchmarks = html.slice(html.indexOf(`id="${landing.measured.id}"`));
+    expect(benchmarks).toContain('rekcod ready in');
+    for (const figure of landing.figures) {
+      expect(benchmarks).toContain(`<dt>${figure.label}</dt>`);
+      expect(benchmarks).toContain(`<dd class="mono">${figure.value}</dd>`);
+    }
   });
 
   test('agent files exist and the sitemap names only built files', () => {
@@ -164,15 +169,16 @@ describe('built pages', () => {
     const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
     const order = (part: string, labels: string[]) => labels.map((l) => part.indexOf(`<span class="sr-only">${l}</span>`));
     const named = (icon: string) => links.find((l) => l.icon === icon)!.label;
-    const headerAt = order(header.slice(header.indexOf('icon-links')), ['github', 'x', 'linkedin'].map(named));
-    expect(headerAt.every((i) => i > 0)).toBe(true);
-    expect([...headerAt].sort((a, b) => a - b)).toEqual(headerAt);
+    expect(header).toContain(`<span>${named('github')}</span>`);
+    expect(header).toContain('aria-controls="main-nav"');
+    expect(header).toContain('id="main-nav"');
+    expect(header).toContain(`v${landing.version}</a>`);
     const footerIcons = footer.slice(footer.indexOf('footer-icons'));
     const footerAt = order(footerIcons, ['github', 'x', 'linkedin', 'discord'].map(named));
     expect(footerAt.every((i) => i > 0)).toBe(true);
     expect([...footerAt].sort((a, b) => a - b)).toEqual(footerAt);
-    expect(header).toContain('https://www.linkedin.com/in/tim-mikeladze');
-    expect(header).toContain('https://x.com/linesofcode');
+    expect(footer).toContain('https://www.linkedin.com/in/tim-mikeladze');
+    expect(footer).toContain('https://x.com/linesofcode');
     expect(footer).toContain('https://discord.com/users/linesofcode');
   });
 
@@ -181,6 +187,11 @@ describe('built pages', () => {
     const start = html.indexOf('data-panel="humans"');
     const agentPanel = html.indexOf('data-panel="agents"');
     const diagram = html.indexOf('class="arch"');
+    const hero = html.slice(html.indexOf('<main'), start);
+    expect(hero).toContain(`href="#${landing.start.id}"`);
+    expect(hero).toContain('href="/docs/"');
+    expect(hero).toContain('src="/whale.webp"');
+    for (const asset of ['whale.webp', 'stars.svg']) expect(existsSync(path.join(dist, asset))).toBe(true);
     expect(start).toBeGreaterThan(0);
     expect(agentPanel).toBeGreaterThan(start);
     expect(diagram).toBeGreaterThan(agentPanel);
@@ -189,7 +200,7 @@ describe('built pages', () => {
     expect(quickstart).toContain('aria-label="Copy install and run commands"');
     const copied = quickstart.match(/data-copy="([^"]*)"/)?.[1];
     expect(copied?.replace(/&#10;/g, '\n')).toBe(landing.start.example.block.value.replace(/&/g, '&amp;'));
-    const agents = html.slice(agentPanel, html.indexOf(`id="${landing.why.id}"`));
+    const agents = html.slice(agentPanel, html.indexOf(`id="${landing.how.id}"`));
     for (const [, href] of agents.matchAll(/href="([^"]+)"/g)) expect(existsSync(path.join(dist, href))).toBe(true);
   });
 

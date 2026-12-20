@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { value: string; label: string }
+const { value, label } = Astro.props;
+---
+<button type="button" class="bar-copy" data-copy={value} aria-label={label}>
+  <Icon name="copy" size={15} class="i-copy" /><Icon name="check" size={15} class="i-check" />
+  <span>Copy</span>
+</button>

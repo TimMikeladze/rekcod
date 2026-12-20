@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/space-grotesk';
+import '../styles/home.css';
+import CopyButton from '../components/CopyButton.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import HeroDiagram from '../components/HeroDiagram.astro';
@@ -8,7 +11,7 @@ import { block, code, commandIndex, consoleHtml, inline } from '../lib/render';
 const { landing: l } = load();
 const lede = await inline(l.lede);
 const startText = await inline(l.start.text);
-const startCode = await code(l.start.example.block);
+const startCode = l.start.example.block.value.split('\n');
 const whyText = await inline(l.why.text);
 const howText = await inline(l.how.text);
 const crossings = await Promise.all(l.how.crossings.map(async (c) => ({ ...c, text: await inline(c.text) })));
@@ -34,177 +37,178 @@ const limitsList = await block(l.limitations.list);
 <Base title={l.title} description={l.description} path="/" markdown="/index.md">
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid shell">
-        <div class="hero-copy">
-          <h1 id="hero-title">{l.h1}</h1>
-          <p class="lede" set:html={lede} />
-          <p class="hero-meta mono">{l.meta}</p>
-        </div>
-        <div class="audience" id={l.start.id}>
-          <input type="radio" name="audience" id="for-humans" checked />
-          <input type="radio" name="audience" id="for-agents" />
-          <div class="audience-tabs">
-            <label for="for-humans">{l.start.title}</label>
-            <label for="for-agents">Agent docs</label>
-          </div>
-          <div class="audience-panel" data-panel="humans">
-            <div class="frame">
-              <div class="frame-bar">
-                <Icon name="terminal" size={14} />
-                <span class="mono">Terminal</span>
-                <button type="button" class="bar-copy" data-copy={l.start.example.block.value} aria-label="Copy install and run commands"><Icon name="copy" size={14} class="i-copy" /><Icon name="check" size={14} class="i-check" /></button>
-              </div>
-              <div class="frame-body" set:html={startCode} />
-            </div>
-            <p class="start-note" set:html={startText} />
-            <a class="section-link" href={l.start.href}>Installation details</a>
-          </div>
-          <div class="audience-panel" data-panel="agents">
-            <div class="pill">
-              <span class="ps" aria-hidden="true">$</span><code>{l.agentCommand}</code>
-              <button type="button" class="pill-copy" data-copy={l.agentCommand} aria-label="Copy llms.txt command"><Icon name="copy" class="i-copy" /><Icon name="check" class="i-check" /></button>
-            </div>
-            <p class="agent-links">
-              <a href="/llms.txt">llms.txt</a>
-              <a href="/AGENTS.md">AGENTS.md</a>
-              <a href="/index.md" data-copy-url="/index.md">Copy page as Markdown</a>
-            </p>
-          </div>
+      <div class="seascape">
+        <img src="/whale.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+      </div>
+      <div class="shell">
+        <h1 id="hero-title">{l.headline[0]} <span>{l.headline[1]}</span></h1>
+        <p class="lede" set:html={lede} />
+        <div class="actions">
+          <a class="cta install" href={`#${l.start.id}`}><Icon name="apple" size={19} />Install rekcod</a>
+          <a class="cta" href="/docs/"><Icon name="book" size={18} />Read the docs</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id={l.why.id} aria-labelledby="why-title">
-      <div class="shell statement">
-        <h2 id="why-title">{l.why.title}</h2>
-        <p class="explain" set:html={whyText} />
+    <section class="section shell split" id={l.start.id} aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title">{l.start.title}</h2>
+        <p class="explain" set:html={startText} />
+        <a class="section-link" href={l.start.href}>Installation details <Icon name="arrow" /></a>
+      </div>
+      <div class="frame audience" role="group" aria-label="Quick start commands">
+        <input class="sr-only" type="radio" name="audience" id="for-humans" checked />
+        <input class="sr-only" type="radio" name="audience" id="for-agents" />
+        <div class="audience-tabs">
+          <label for="for-humans"><Icon name="terminal" size={18} />Terminal</label>
+          <label for="for-agents"><Icon name="bot" size={17} />Agent docs</label>
+        </div>
+        <div data-panel="humans">
+          <CopyButton label="Copy install and run commands" value={l.start.example.block.value} />
+          <pre><code>{startCode.map(line => <span>{line.split(/(?<=\/)/).map(part => <>{part}<wbr /></>)}</span>)}</code></pre>
+        </div>
+        <div data-panel="agents">
+          <CopyButton label="Copy llms.txt command" value={l.agentCommand} />
+          <pre><code><span>{l.agentCommand}</span></code></pre>
+          <p class="agent-links">
+            <a href="/llms.txt">llms.txt</a>
+            <a href="/AGENTS.md">AGENTS.md</a>
+            <a href="/index.md" data-copy-url="/index.md">Copy page as Markdown</a>
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--band" id={l.how.id} aria-labelledby="how-title">
+    <section class="section band" id={l.how.id} aria-labelledby="how-title">
       <div class="shell">
         <h2 id="how-title">{l.how.title}</h2>
         <p class="explain" set:html={howText} />
         <div class="how-grid">
           <figure class="how-figure" id="architecture">
             <HeroDiagram d={l.diagram} />
-            <figcaption>Hover, tab, or tap a label for details.</figcaption>
+            <figcaption>Select a label to see what it does.</figcaption>
           </figure>
-          <dl class="crossings">
-            {crossings.map((c) => (
-              <div>
-                <dt><span>{c.title}</span>{c.measure && <span class="measure mono">{c.measure}</span>}</dt>
-                <dd><p set:html={c.text} /><a class="section-link" href={c.href}>{c.link}</a></dd>
-              </div>
+          <div class="crossings">
+            <section id={l.why.id} aria-labelledby="why-title">
+              <h3 id="why-title">{l.why.title}</h3>
+              <p class="explain" set:html={whyText} />
+            </section>
+            {crossings.map((c, i) => (
+              <details open={i === 0}>
+                <summary>{c.title}{c.measure && <span class="measure mono">{c.measure}</span>}</summary>
+                <p set:html={c.text} />
+                <a class="section-link" href={c.href}>{c.link} <Icon name="arrow" /></a>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id={l.files.id} aria-labelledby="files-title">
-      <div class="shell">
-        <h2 id="files-title">{l.files.title}</h2>
-        <p class="explain" set:html={filesText} />
-        <ol class="flow">
-          {l.files.steps.map((s) => (
-            <li>
-              <span class="who mono">{s.from === s.to ? s.from : `${s.from} → ${s.to}`}</span>
-              <span class="what">{s.text}</span>
-            </li>
-          ))}
-        </ol>
-        <a class="section-link" href={l.files.href}>File sharing and change notifications</a>
-      </div>
-    </section>
-
-    <section class="section section--band" id={l.decisions.id} aria-labelledby="design-title">
-      <div class="shell">
-        <h2 id="design-title">{l.decisions.title}</h2>
-        <div class="decisions">
-          {decisions.map((d) => (
-            <div>
-              <h3>{d.title}</h3>
-              <p class="explain" set:html={d.text} />
-              <a class="section-link" href={d.href}>Details</a>
+        <section id={l.files.id} aria-labelledby="files-title">
+          <details>
+            <summary><h3 id="files-title">{l.files.title}</h3></summary>
+            <p class="explain" set:html={filesText} />
+            <ol class="events">
+              {l.files.steps.map((s) => (
+                <li>
+                  <span class="mono">{s.from === s.to ? s.from : `${s.from} → ${s.to}`}</span>
+                  {s.text}
+                </li>
+              ))}
+            </ol>
+            <a class="section-link" href={l.files.href}>File sharing and change notifications <Icon name="arrow" /></a>
+          </details>
+        </section>
+        <section id={l.decisions.id} aria-labelledby="design-title">
+          <details>
+            <summary><h3 id="design-title">{l.decisions.title}</h3></summary>
+            <div class="decisions">
+              {decisions.map((d) => (
+                <div>
+                  <h4><a href={d.href}>{d.title} <Icon name="arrow" /></a></h4>
+                  <p class="explain" set:html={d.text} />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </details>
+        </section>
       </div>
     </section>
 
-    <section class="section" id={l.commands.id} aria-labelledby="commands-title">
-      <div class="shell">
-        <h2 id="commands-title">{l.commands.title}</h2>
-        <p class="explain" set:html={commandsText} />
-        {capabilities.map(({ id, title, text, example, guide, html }) => (
-          <section class="capability" id={id} aria-labelledby={`${id}-title`}>
-            <div class="capability-copy">
-              <h3 id={`${id}-title`}>{title}</h3>
-              <p class="explain" set:html={text} />
-              <a class="section-link" href={`/docs/#${id}`}>{guide}</a>
-            </div>
-            <div class="example frame">
-              <div class="frame-bar">
-                <Icon name={example.block.lang === 'yaml' ? 'file' : 'terminal'} size={14} />
-                <span class="mono">{example.kind === 'terminal' ? 'Terminal output' : example.label}</span>
-                {example.kind === 'snippet' && (
-                  <button type="button" class="bar-copy" data-copy={example.block.value} aria-label={`Copy example: ${title}`}><Icon name="copy" size={14} class="i-copy" /><Icon name="check" size={14} class="i-check" /></button>
-                )}
+    <section class="section shell" id={l.commands.id} aria-labelledby="commands-title">
+      <h2 id="commands-title">{l.commands.title}</h2>
+      <p class="explain" set:html={commandsText} />
+      {capabilities.map(({ id, title, text, example, guide, html }, i) => (
+        <section class="capability" id={id} aria-labelledby={`${id}-title`}>
+          <details open={i === 0}>
+            <summary><h3 id={`${id}-title`}>{title}</h3></summary>
+            <div class="split">
+              <div>
+                <p class="explain" set:html={text} />
+                <a class="section-link" href={`/docs/#${id}`}>{guide} <Icon name="arrow" /></a>
               </div>
-              <div class="frame-body" set:html={html} />
+              <div class="frame">
+                <div class="frame-bar">
+                  <Icon name={example.block.lang === 'yaml' ? 'file' : 'terminal'} />
+                  {example.kind === 'terminal' ? 'Terminal output' : example.label}
+                  {example.kind === 'snippet' && <CopyButton value={example.block.value} label={`Copy example: ${title}`} />}
+                </div>
+                <div class="frame-body" set:html={html} />
+              </div>
             </div>
-          </section>
-        ))}
-      </div>
+          </details>
+        </section>
+      ))}
     </section>
 
-    <section class="section section--band" id={l.switching.id} aria-labelledby="switching-title">
-      <div class="shell capability capability--flat">
-        <div class="capability-copy">
+    <section class="section band" id={l.switching.id} aria-labelledby="switching-title">
+      <div class="shell split">
+        <div>
           <h2 id="switching-title">{l.switching.title}</h2>
           <p class="explain" set:html={switchText} />
-          <a class="section-link" href={`/docs/#${l.switching.id}`}>{l.switching.guide}</a>
+          <a class="section-link" href={`/docs/#${l.switching.id}`}>{l.switching.guide} <Icon name="arrow" /></a>
         </div>
-        <div class="example frame">
+        <div class="frame">
           <div class="frame-bar">
-            <Icon name="terminal" size={14} />
-            <span class="mono">{l.switching.example.label}</span>
-            <button type="button" class="bar-copy" data-copy={l.switching.example.block.value} aria-label="Copy import commands"><Icon name="copy" size={14} class="i-copy" /><Icon name="check" size={14} class="i-check" /></button>
+            <Icon name="terminal" />{l.switching.example.label}
+            <CopyButton label="Copy import commands" value={l.switching.example.block.value} />
           </div>
           <div class="frame-body" set:html={switchCode} />
         </div>
       </div>
     </section>
 
-    <section class="section" id={l.measured.id} aria-labelledby="benchmarks-title">
-      <div class="shell">
-        <h2 id="benchmarks-title">{l.measured.title}</h2>
-        <div class="explain" set:html={measuredText} />
-        <div class="example example--wide frame">
-          <div class="frame-bar"><Icon name="terminal" size={14} /><span class="mono">Terminal output</span></div>
-          <div class="frame-body" set:html={benchmark} />
+    <section class="section shell" id={l.measured.id} aria-labelledby="benchmarks-title">
+      <div class="split">
+        <div>
+          <h2 id="benchmarks-title">{l.measured.title}</h2>
+          <div class="explain" set:html={measuredText} />
+          <a class="section-link" href={l.measured.href}>Benchmark commands <Icon name="arrow" /></a>
         </div>
-        <div class="explain" set:html={measuredMethod} />
-        <a class="section-link" href={l.measured.href}>Benchmark commands and output</a>
+        <dl class="results">
+          {l.figures.map(f => <div><dt>{f.label}</dt><dd class="mono">{f.value}</dd></div>)}
+        </dl>
       </div>
+      <details>
+        <summary>View benchmark output</summary>
+        <div class="frame" set:html={benchmark} />
+        <div class="explain" set:html={measuredMethod} />
+      </details>
     </section>
 
-    <section class="section section--band" id={l.limitations.id} aria-labelledby="limitations-title">
-      <div class="shell">
-        <h2 id="limitations-title">{l.limitations.title}</h2>
-        <div class="explain" set:html={limitsText} />
+    <section class="section band" id={l.limitations.id} aria-labelledby="limitations-title">
+      <div class="shell split">
+        <div>
+          <h2 id="limitations-title">{l.limitations.title}</h2>
+          <div class="explain" set:html={limitsText} />
+        </div>
         <div class="explain limits" set:html={limitsList} />
       </div>
     </section>
 
-    <section class="section" aria-labelledby="guides-title">
-      <div class="shell">
-        <h2 id="guides-title">More in the docs</h2>
-        <ul class="guide-links">
-          {l.guides.map(({ label, href }) => <li><a class="section-link" href={href}>{label}</a></li>)}
-        </ul>
-      </div>
+    <section class="section shell split" aria-labelledby="guides-title">
+      <h2 id="guides-title">More in the docs</h2>
+      <ul class="guide-links">
+        {l.guides.map(({ label, href }) => <li><a href={href}>{label} <Icon name="arrow" /></a></li>)}
+      </ul>
     </section>
   </main>
 </Base>

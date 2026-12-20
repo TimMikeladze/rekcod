@@ -7,7 +7,7 @@ uses examples from README.md. The reference page renders the whole README.
 
 | Path | What it is |
 | --- | --- |
-| `/` | The argument for rekcod: install, why Docker on a Mac needs a VM, what crosses between macOS and Linux, why it's built this way, the commands it adds, switching, benchmarks and limitations |
+| `/` | Install rekcod on an Apple Silicon Mac, explore the VM, run a project and check benchmark results and limitations |
 | `/docs/` | README.md in full, with a sticky contents column and the Mermaid diagrams |
 | `/blog/` | Every post in `docs/blog/`, newest first |
 | `/blog/SLUG/` | `docs/blog/SLUG.md`, with its SVG figures inlined |
@@ -68,27 +68,19 @@ README link to those docs at the commit before they were removed. Links from the
 
 ## Landing page sections
 
-The page answers, in this order: what it is and how to install it, why Docker on a Mac needs
-a VM, how a command, a file and a port get into that VM, why rekcod is built the way it is,
-what you run day to day, how to try it beside another engine, what was measured and what
-doesn't work.
+The page starts with links to Quick start and the full README. Install rekcod opens
+the Terminal tab even if the visitor previously chose Agent docs. Copy uses the full
+README block without the shell prompts or line wraps.
 
-| Section | `landing.ts` key | Shows |
+| Section | `landing.ts` key | Content |
 | --- | --- | --- |
-| Hero | `h1`, `lede`, `start` | The install block and agent links |
-| Docker on a Mac runs in a Linux VM | `why` | Copy only |
-| What crosses between macOS and Linux | `how` | The architecture drawing beside the five paths (Docker API, files, published ports, CPU architecture, memory), two of them with their measured round trip |
-| How a Mac edit reaches a file watcher | `files` | The four messages after an edit, from the README's sequence diagram |
-| Why it's built this way | `decisions` | Four decisions, each linked to its README section |
-| What you run | `commands`, `capabilities` | One row per README section: copy on the left, its block on the right |
-| Try it beside Docker Desktop or OrbStack | `switching` | The `rekcod import` block |
-| Benchmarks | `measured` | The captured benchmark run and the README's paragraph on what each line measures |
-| Limitations | `limitations` | The README's Limitations list |
-
-The page makes no claim about another engine's speed or behavior. The README has no captured
-run of one, so there is nothing to reference.
-
-The drawing's labels open tooltips on hover, keyboard focus or tap.
+| Quick start | `start` | Install, start the VM and run hello-world, or copy the agent documentation command |
+| How it works | `how`, `why` | Select a diagram label or open the notes on the Docker API, files, ports, CPU or memory |
+| File events and design | `files`, `decisions` | Expand the event sequence or read why rekcod uses separate disks |
+| Local development | `commands`, `capabilities` | Expand a task for its example, or follow its fragment link to open it directly |
+| Switching engines | `switching` | Import images and volumes from Docker Desktop or OrbStack |
+| Benchmarks | `figures`, `measured` | Four figures with the test machine and versions. Expand the output for the captured run and method |
+| Limitations | `limitations` | The README's full list |
 
 A reference that matches no block, or more than one, throws and fails the build. Captured
 output in the README comes from recorded runs. The benchmark section links to the commands and
@@ -100,10 +92,15 @@ records the Mac, software versions and VM size used to measure them.
 - `landing.ts`: the page model. Section order, copy, references, links, version (the newest
   dated CHANGELOG.md release, which is what `install.sh` installs).
 - `pages/index.astro`, `pages/docs/index.astro`, the endpoints: markup only.
-- Design: near-black dark theme and a light theme, system fonts, OKLCH tokens in
-  `styles/global.css`, one stylesheet inlined into each page. Theme preference is
+- The shared layout uses `styles/global.css`. The landing page adds `styles/home.css` and
+  locally served Space Grotesk. Its license ships at `/space-grotesk-license.txt`. The night sky uses `public/whale.webp` and `public/stars.svg`
+  in both themes. The content below it follows the theme toggle. Theme preference is
   `localStorage["rekcod-theme"]` (system, dark, light). Scripts are files, not inline,
   because vercel.json's CSP is `script-src 'self'`.
 - Tests: `bun test` checks references, figures, sections and the generated Markdown;
   `bun run check:site` checks the built `dist/` (self-contained pages, head metadata, files
   the sitemap names, og.png size, contrast in both themes, header and footer links).
+
+`@emnapi/runtime` is pinned to the version of `@emnapi/core` used by Astro's type
+checker. With the 2.0 beta runtime from Rolldown and the 1.11.3 core, `astro check`
+exits with `this.bridge.deleteEnv is not a function`.
